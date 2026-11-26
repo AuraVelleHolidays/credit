@@ -1,0 +1,3529 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta content="web_standard" name="shell-type" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <style>
+    @layer base {
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        overscroll-behavior: none;
+      }
+
+      main>:first-child {
+        margin-top: 0 !important;
+      }
+
+      main>:last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      display: none;
+    }
+
+    .perspective-1200 {
+      perspective: 1200px;
+    }
+
+    .preserve-3d {
+      transform-style: preserve-3d;
+    }
+
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script
+    id="tailwind-config">tailwind.config = { "darkMode": "class", "theme": { "extend": { "colors": { "secondary-fixed": "#dae2fd", "on-surface": "#0b1c30", "tertiary-fixed-dim": "#b9c3ff", "primary-container": "#00c897", "on-background": "#0b1c30", "on-tertiary-fixed-variant": "#223ca4", "emerald-accent-subtle": "#e6faf5", "secondary-container": "#dae2fd", "tertiary": "#3e55bd", "on-primary-fixed": "#002116", "tertiary-container": "#9cacff", "secondary": "#565e74", "background": "#f8f9ff", "surface-container-low": "#eff4ff", "inverse-on-surface": "#eaf1ff", "on-secondary-container": "#5c647a", "on-secondary-fixed": "#131b2e", "surface": "#f8f9ff", "on-secondary": "#ffffff", "surface-variant": "#d3e4fe", "surface-container-lowest": "#ffffff", "surface-bright": "#f8f9ff", "error-container": "#ffdad6", "inverse-primary": "#3adfac", "on-tertiary": "#ffffff", "surface-slate-dark": "#0f172a", "surface-tint": "#006c50", "on-surface-variant": "#3c4a43", "tertiary-fixed": "#dde1ff", "surface-dim": "#cbdbf5", "surface-container-highest": "#d3e4fe", "surface-slate-border": "#334155", "error": "#ba1a1a", "surface-container": "#e5eeff", "surface-container-high": "#dce9ff", "secondary-fixed-dim": "#bec6e0", "terminal-cyan": "#38bdf8", "surface-slate-card": "#1e293b", "primary-fixed-dim": "#3adfac", "on-error": "#ffffff", "primary": "#006c50", "emerald-accent-hover": "#00a87f", "on-error-container": "#93000a", "on-primary-fixed-variant": "#00513b", "on-tertiary-fixed": "#001257", "on-primary-container": "#004d38", "on-secondary-fixed-variant": "#3f465c", "on-tertiary-container": "#1e38a1", "terminal-amber": "#f59e0b", "danger-red": "#ef4444", "outline": "#6c7a73", "on-primary": "#ffffff", "primary-fixed": "#60fcc7", "outline-variant": "#bacac1", "inverse-surface": "#213145" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter": "1.5rem", "space-md": "1rem", "margin": "2rem", "space-xl": "2.5rem", "margin-mobile": "1rem", "space-lg": "1.5rem", "space-sm": "0.5rem", "gutter-mobile": "0.75rem", "space-xs": "0.25rem" }, "fontFamily": { "body-md": ["Inter"], "headline-lg-mobile": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "label-code-lg": ["JetBrains Mono"], "label-ui": ["Inter"], "body-sm": ["Inter"], "label-code-md": ["JetBrains Mono"], "headline-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "label-code-sm": ["JetBrains Mono"], "body-lg": ["Inter"], "headline-xl-mobile": ["Plus Jakarta Sans"] }, "fontSize": { "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }], "headline-xl": ["44px", { "lineHeight": "52px", "fontWeight": "800" }], "label-code-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }], "label-ui": ["13px", { "lineHeight": "16px", "fontWeight": "600" }], "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "label-code-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }], "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }], "label-code-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "headline-xl-mobile": ["30px", { "lineHeight": "38px", "fontWeight": "800" }] } } } };</script>
+</head>
+
+<body class="bg-surface font-body-md text-body-md text-on-surface antialiased" data-mode="connect">
+  <!-- ═══════════════════════════════════════════════════════════════
+     CRYPTO PAYMENT MODAL (Sandwich Layer from ai_studio_code-77)
+     Opens when user clicks "Get CVV" in the cart.
+     After successful submission it reveals the 3D CVV view.
+     ═══════════════════════════════════════════════════════════════ -->
+
+  <!-- Payment Modal Styles (scoped with pm- prefix logic via class names) -->
+  <style>
+    /* Payment modal overlay */
+    #pmOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(33, 77, 179, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+      backdrop-filter: blur(4px);
+    }
+
+    #pmOverlay.pm-open {
+      display: flex;
+    }
+
+    .pm-modal {
+      background: #ffffff;
+      width: 100%;
+      max-width: 460px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.30);
+      border: 1px solid #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .pm-header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      border-radius: 16px 16px 0 0;
+    }
+
+    .pm-header h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .pm-header p {
+      font-size: 0.76rem;
+      opacity: 0.8;
+      margin: 2px 0 0;
+    }
+
+    .pm-close-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pm-close-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .pm-step-bar {
+      display: flex;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 20px;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .pm-step-item {
+      flex: 1;
+      text-align: center;
+      padding: 6px 8px;
+      border-radius: 8px;
+      transition: background .25s, color .25s;
+    }
+
+    .pm-step-item.active {
+      background: #dbeafe;
+      color: #2563eb;
+    }
+
+    .pm-step-item.done {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+
+    .pm-body {
+      padding: 20px;
+    }
+
+    .pm-page {
+      display: none;
+    }
+
+    .pm-page.active {
+      display: block;
+    }
+
+    .pm-page.fade-out {
+      animation: pmFadeOut .26s ease forwards;
+    }
+
+    .pm-page.fade-in {
+      animation: pmFadeIn .34s ease forwards;
+    }
+
+    @keyframes pmFadeOut {
+      from {
+        opacity: 1;
+        transform: translateY(0)
+      }
+
+      to {
+        opacity: 0;
+        transform: translateY(-6px)
+      }
+    }
+
+    @keyframes pmFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* Timer bar */
+    .pm-qr-timer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 8px 14px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: .82rem;
+    }
+
+    .pm-timer-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+    }
+
+    .pm-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+      animation: pmDotPulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pmDotPulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: .35;
+        transform: scale(.8)
+      }
+    }
+
+    .pm-timer-clock {
+      font-family: ui-monospace, monospace;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #38bdf8;
+      letter-spacing: .04em;
+    }
+
+    .pm-fade-digit {
+      display: inline-block;
+    }
+
+    .pm-fade-digit.pm-fade-tick {
+      animation: pmDigitFade .65s ease-out;
+    }
+
+    @keyframes pmDigitFade {
+      0% {
+        opacity: .12;
+        transform: translateY(-3px) scale(.94);
+        filter: blur(1px)
+      }
+
+      50% {
+        opacity: .75
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0)
+      }
+    }
+
+    /* QR section */
+    .pm-qr-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 16px 16px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .pm-qr-box {
+      background: #fff;
+      padding: 8px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .08), 0 0 18px rgba(56, 189, 248, .22);
+      margin-bottom: 10px;
+      line-height: 0;
+      position: relative;
+      overflow: hidden;
+      transition: opacity .3s, filter .3s;
+    }
+
+    .pm-qr-box::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -130%;
+      width: 65%;
+      height: 140%;
+      background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, .15) 35%, rgba(125, 211, 252, .5) 50%, rgba(255, 255, 255, .15) 65%, transparent 100%);
+      transform: skewX(-18deg);
+      animation: pmQrShine 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes pmQrShine {
+      0% {
+        left: -120%
+      }
+
+      45%,
+      100% {
+        left: 155%
+      }
+    }
+
+    .pm-qr-box.expired {
+      opacity: .2;
+      filter: blur(3px);
+      pointer-events: none;
+    }
+
+    .pm-qr-box.expired::after {
+      animation: none;
+      display: none;
+    }
+
+    .pm-qr-expired-msg {
+      display: none;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .pm-qr-expired-msg p {
+      font-size: .82rem;
+      font-weight: 700;
+      color: #dc2626;
+      margin-bottom: 6px;
+    }
+
+    .pm-refresh-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: .78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pm-network-pill {
+      font-size: .74rem;
+      font-weight: 600;
+      background: #ede9fe;
+      color: #5b21b6;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* Copy row */
+    .pm-copy-card {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .pm-copy-label {
+      font-size: .73rem;
+      color: #64748b;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .pm-copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pm-copy-value {
+      font-family: ui-monospace, monospace;
+      font-size: .82rem;
+      font-weight: 600;
+      color: #0f172a;
+      word-break: break-all;
+    }
+
+    .pm-btn-copy {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: .75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, border-color .2s, color .2s, transform .15s;
+    }
+
+    .pm-btn-copy:hover {
+      background: #e2e8f0;
+    }
+
+    .pm-btn-copy:active {
+      transform: scale(.94);
+    }
+
+    .pm-copy-icon-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+    }
+
+    .pm-btn-copy .icon-tick {
+      display: none;
+    }
+
+    .pm-btn-copy.copied {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #15803d;
+      animation: pmCopyPop .3s ease;
+    }
+
+    .pm-btn-copy.copied .icon-copy {
+      display: none;
+    }
+
+    .pm-btn-copy.copied .icon-tick {
+      display: block;
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      animation: pmDrawTick .32s ease forwards;
+    }
+
+    @keyframes pmDrawTick {
+      to {
+        stroke-dashoffset: 0
+      }
+    }
+
+    @keyframes pmCopyPop {
+      0% {
+        transform: scale(.92)
+      }
+
+      55% {
+        transform: scale(1.08)
+      }
+
+      100% {
+        transform: scale(1)
+      }
+    }
+
+    /* Amount box */
+    .pm-amount-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .pm-amount-card .amt-title {
+      font-size: .82rem;
+      font-weight: 600;
+      color: #1e40af;
+    }
+
+    .pm-amount-card .amt-sub {
+      font-size: .72rem;
+      color: #3b82f6;
+    }
+
+    .pm-amount-card .amt-value {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    /* Product box */
+    .pm-product-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+
+    .pm-product-box-title {
+      font-size: .76rem;
+      text-transform: uppercase;
+      color: #64748b;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .pm-product-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: .84rem;
+      padding: 4px 0;
+    }
+
+    .pm-product-line span:last-child {
+      font-weight: 600;
+    }
+
+    /* Upload box */
+    .pm-upload-box {
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+      background: linear-gradient(145deg, #f8fafc, #eef2ff);
+      cursor: pointer;
+      display: block;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+
+    .pm-upload-box::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      left: -120%;
+      width: 55%;
+      height: 160%;
+      background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, .12) 35%, rgba(255, 255, 255, .75) 50%, rgba(255, 255, 255, .12) 65%, transparent 100%);
+      transform: skewX(-20deg);
+      animation: pmUploadReflect 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes pmUploadReflect {
+      0% {
+        left: -110%
+      }
+
+      45%,
+      100% {
+        left: 160%
+      }
+    }
+
+    .pm-upload-box:hover {
+      border-color: #2563eb;
+      background: linear-gradient(145deg, #eff6ff, #dbeafe);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, .12);
+    }
+
+    .pm-upload-box input[type="file"] {
+      display: none;
+    }
+
+    .pm-upload-icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #dbeafe;
+      color: #2563eb;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pm-upload-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+      letter-spacing: -.01em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pm-upload-text {
+      font-size: .82rem;
+      color: #64748b;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pm-upload-filename {
+      margin-top: 8px;
+      font-size: .82rem;
+      font-weight: 600;
+      color: #2563eb;
+      word-break: break-all;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Form */
+    .pm-form-group {
+      margin-bottom: 14px;
+    }
+
+    .pm-form-group label {
+      display: block;
+      font-size: .82rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .pm-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .pm-label-row label {
+      margin-bottom: 0;
+    }
+
+    .pm-digit-counter {
+      font-size: .74rem;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .pm-digit-counter.valid {
+      color: #16a34a;
+    }
+
+    .pm-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: .9rem;
+      outline: none;
+      background: #fff;
+      transition: border-color .2s, box-shadow .2s;
+      box-sizing: border-box;
+    }
+
+    .pm-input:focus {
+      border-color: #2563eb;
+    }
+
+    .pm-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: .9rem;
+      outline: none;
+      background: #fff;
+      transition: border-color .2s;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+
+    .pm-textarea:focus {
+      border-color: #2563eb;
+    }
+
+    .pm-input-invalid {
+      border-color: #dc2626 !important;
+      background: #fef2f2 !important;
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, .16);
+    }
+
+    .pm-vibrate {
+      animation: pmVibrateShake .45s cubic-bezier(.36, .07, .19, .97) both;
+    }
+
+    @keyframes pmVibrateShake {
+
+      0%,
+      100% {
+        transform: translateX(0)
+      }
+
+      15% {
+        transform: translateX(-7px) rotate(-.5deg)
+      }
+
+      30% {
+        transform: translateX(7px) rotate(.5deg)
+      }
+
+      45% {
+        transform: translateX(-6px)
+      }
+
+      60% {
+        transform: translateX(6px)
+      }
+
+      75% {
+        transform: translateX(-3px)
+      }
+
+      90% {
+        transform: translateX(3px)
+      }
+    }
+
+    .pm-error-msg {
+      color: #dc2626;
+      font-size: .78rem;
+      margin-top: 5px;
+      display: none;
+      font-weight: 500;
+    }
+
+    /* Buttons */
+    .pm-btn {
+      width: 100%;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: .92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pm-btn:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    .pm-btn-glossy {
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      background: linear-gradient(120deg, #1d4ed8, #2563eb, #0ea5e9, #3b82f6);
+      background-size: 240% 240%;
+      border: 1px solid rgba(255, 255, 255, .28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -2px 6px rgba(15, 23, 42, .25), 0 6px 18px rgba(37, 99, 235, .34);
+      animation: pmGradientShift 4s ease infinite;
+      transition: transform .16s, box-shadow .2s;
+      isolation: isolate;
+    }
+
+    .pm-btn-glossy:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -2px 6px rgba(15, 23, 42, .25), 0 8px 22px rgba(14, 165, 233, .45);
+    }
+
+    .pm-btn-glossy::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .26) 0%, rgba(255, 255, 255, 0) 52%), linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, .42) 50%, transparent 78%);
+      background-size: 100% 100%, 220% 100%;
+      background-position: 0 0, 160% 0;
+      animation: pmGlossySheenRTL 2.8s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .pm-btn-glossy::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -40%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent 0%, rgba(224, 242, 254, .85) 50%, #ffffff 80%, transparent 100%);
+      transform: skewX(-18deg) translateX(0);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .pm-btn-glossy span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .pm-btn-glossy.rtl-disappear {
+      animation: pmBtnDisappear .44s cubic-bezier(.4, 0, .2, 1) forwards;
+      pointer-events: none;
+    }
+
+    .pm-btn-glossy.rtl-disappear::after {
+      opacity: 1;
+      animation: pmGlossyLaserRTL .44s cubic-bezier(.4, 0, .2, 1) forwards;
+    }
+
+    @keyframes pmGradientShift {
+
+      0%,
+      100% {
+        background-position: 0% 50%
+      }
+
+      50% {
+        background-position: 100% 50%
+      }
+    }
+
+    @keyframes pmGlossySheenRTL {
+      0% {
+        background-position: 0 0, 160% 0
+      }
+
+      55%,
+      100% {
+        background-position: 0 0, -140% 0
+      }
+    }
+
+    @keyframes pmGlossyLaserRTL {
+      0% {
+        transform: skewX(-18deg) translateX(0);
+        opacity: .9
+      }
+
+      100% {
+        transform: skewX(-18deg) translateX(-340%);
+        opacity: 1
+      }
+    }
+
+    @keyframes pmBtnDisappear {
+      0% {
+        clip-path: inset(0 0% 0 0);
+        opacity: 1;
+        filter: brightness(1);
+        transform: scale(1)
+      }
+
+      25% {
+        clip-path: inset(0 12% 0 0);
+        opacity: 1;
+        filter: brightness(1.22);
+        transform: scale(.985)
+      }
+
+      100% {
+        clip-path: inset(0 100% 0 0);
+        opacity: .05;
+        filter: brightness(1.45);
+        transform: scale(.97)
+      }
+    }
+
+    .pm-btn-secondary {
+      background: #f1f5f9;
+      color: #0f172a;
+      margin-top: 8px;
+    }
+
+    .pm-btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    /* Approval / waiting page */
+    .pm-approval-box {
+      text-align: center;
+      padding: 8px 4px;
+    }
+
+    .pm-approval-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: .78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .pm-countdown-timer {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: #2563eb;
+      font-variant-numeric: tabular-nums;
+      margin: 6px 0;
+    }
+
+    .pm-neon-track {
+      width: 100%;
+      height: 10px;
+      background: #0f172a;
+      border-radius: 999px;
+      margin: 14px 0 18px;
+      padding: 2px;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, .6);
+    }
+
+    .pm-neon-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      position: relative;
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #7dd3fc, #e0f2fe);
+      background-size: 200% 100%;
+      transition: width 1s linear;
+      box-shadow: 0 0 8px #38bdf8, 0 0 18px rgba(56, 189, 248, .75), 0 0 28px rgba(37, 99, 235, .6);
+      animation: pmNeonTrail 1.6s linear infinite;
+    }
+
+    .pm-neon-fill::after {
+      content: "";
+      position: absolute;
+      right: -3px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #f0f9ff;
+      box-shadow: 0 0 8px #fff, 0 0 14px #38bdf8, 0 0 24px #0ea5e9;
+    }
+
+    @keyframes pmNeonTrail {
+      0% {
+        background-position: 0% 50%
+      }
+
+      100% {
+        background-position: 200% 50%
+      }
+    }
+
+    .pm-summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .82rem;
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .pm-summary-table td {
+      padding: 7px 4px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    .pm-summary-table td:last-child {
+      text-align: right;
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    /* Success reveal button */
+    .pm-btn-reveal {
+      background: #facc15;
+      color: #000;
+      font-weight: 700;
+      width: 100%;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: .92rem;
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .pm-btn-reveal:hover {
+      background: #eab308;
+    }
+  </style>
+
+  <!-- Payment Modal HTML -->
+  <div id="pmOverlay">
+    <div class="pm-modal" role="dialog" aria-modal="true" aria-labelledby="pmModalTitle">
+      <div class="pm-header">
+        <div>
+          <h2 id="pmModalTitle">🔐 Identity Verification</h2>
+          <p>Upload ID & Payment Proof to Unlock CVV</p>
+        </div>
+        <button class="pm-close-btn" onclick="closePmModal()" aria-label="Close">&#x2715;</button>
+      </div>
+
+      <div class="pm-step-bar">
+        <div class="pm-step-item active" id="pmStep1Badge">1. Scan &amp; Pay</div>
+        <div class="pm-step-item" id="pmStep2Badge">2. Upload Proof</div>
+      </div>
+
+      <div class="pm-body">
+
+        <!-- PAGE 1: QR + Wallet + Amount + Product -->
+        <div class="pm-page active" id="pmPage1">
+          <div class="pm-qr-section">
+            <div class="pm-qr-timer-bar">
+              <span class="pm-timer-label">
+                <span class="pm-live-dot" id="pmLiveDot"></span>
+                QR Session Expires In
+              </span>
+              <span class="pm-timer-clock">
+                <span class="pm-fade-digit" id="pmQrMin">08</span>:<span class="pm-fade-digit" id="pmQrSec">00</span>
+              </span>
+            </div>
+
+            <div class="pm-qr-box" id="pmQrBox">
+              <!-- Same QR SVG from ai_studio_code-77 -->
+              <svg viewBox="0 0 41 41" width="210" height="210" xmlns="http://www.w3.org/2000/svg"
+                shape-rendering="crispEdges">
+                <rect width="41" height="41" fill="#ffffff" />
+                <path
+                  d="M4,4h7v1h-7zM13,4h1v1h-1zM17,4h1v1h-1zM19,4h2v1h-2zM22,4h3v1h-3zM27,4h1v1h-1zM30,4h7v1h-7zM4,5h1v1h-1zM10,5h1v1h-1zM12,5h2v1h-2zM15,5h2v1h-2zM19,5h2v1h-2zM22,5h1v1h-1zM25,5h2v1h-2zM28,5h1v1h-1zM30,5h1v1h-1zM36,5h1v1h-1zM4,6h1v1h-1zM6,6h3v1h-3zM10,6h1v1h-1zM13,6h3v1h-3zM18,6h3v1h-3zM25,6h1v1h-1zM30,6h1v1h-1zM32,6h3v1h-3zM36,6h1v1h-1zM4,7h1v1h-1zM6,7h3v1h-3zM10,7h1v1h-1zM12,7h2v1h-2zM15,7h1v1h-1zM18,7h1v1h-1zM20,7h2v1h-2zM24,7h1v1h-1zM26,7h3v1h-3zM30,7h1v1h-1zM32,7h3v1h-3zM36,7h1v1h-1zM4,8h1v1h-1zM6,8h3v1h-3zM10,8h1v1h-1zM14,8h1v1h-1zM16,8h2v1h-2zM21,8h1v1h-1zM24,8h2v1h-2zM27,8h1v1h-1zM30,8h1v1h-1zM32,8h3v1h-3zM36,8h1v1h-1zM4,9h1v1h-1zM10,9h1v1h-1zM12,9h1v1h-1zM14,9h1v1h-1zM17,9h4v1h-4zM22,9h1v1h-1zM24,9h3v1h-3zM30,9h1v1h-1zM36,9h1v1h-1zM4,10h7v1h-7zM12,10h1v1h-1zM14,10h1v1h-1zM16,10h1v1h-1zM18,10h1v1h-1zM20,10h1v1h-1zM22,10h1v1h-1zM24,10h1v1h-1zM26,10h1v1h-1zM28,10h1v1h-1zM30,10h7v1h-7zM16,11h1v1h-1zM19,11h2v1h-2zM24,11h3v1h-3zM28,11h1v1h-1zM4,12h5v1h-5zM10,12h5v1h-5zM16,12h1v1h-1zM18,12h4v1h-4zM23,12h2v1h-2zM26,12h1v1h-1zM28,12h2v1h-2zM31,12h1v1h-1zM33,12h1v1h-1zM35,12h1v1h-1zM4,13h1v1h-1zM8,13h1v1h-1zM11,13h3v1h-3zM18,13h1v1h-1zM20,13h4v1h-4zM25,13h3v1h-3zM29,13h3v1h-3zM33,13h1v1h-1zM36,13h1v1h-1zM4,14h2v1h-2zM7,14h1v1h-1zM10,14h2v1h-2zM13,14h1v1h-1zM15,14h3v1h-3zM19,14h2v1h-2zM25,14h2v1h-2zM30,14h4v1h-4zM5,15h3v1h-3zM9,15h1v1h-1zM12,15h4v1h-4zM23,15h3v1h-3zM27,15h1v1h-1zM31,15h1v1h-1zM34,15h1v1h-1zM36,15h1v1h-1zM5,16h4v1h-4zM10,16h1v1h-1zM12,16h2v1h-2zM15,16h1v1h-1zM19,16h1v1h-1zM21,16h1v1h-1zM23,16h1v1h-1zM25,16h2v1h-2zM32,16h1v1h-1zM36,16h1v1h-1zM4,17h1v1h-1zM6,17h1v1h-1zM8,17h2v1h-2zM14,17h1v1h-1zM16,17h2v1h-2zM20,17h1v1h-1zM22,17h4v1h-4zM27,17h1v1h-1zM29,17h3v1h-3zM33,17h1v1h-1zM35,17h2v1h-2zM7,18h1v1h-1zM9,18h6v1h-6zM17,18h3v1h-3zM25,18h1v1h-1zM28,18h2v1h-2zM33,18h1v1h-1zM5,19h1v1h-1zM11,19h3v1h-3zM16,19h2v1h-2zM20,19h1v1h-1zM25,19h1v1h-1zM27,19h1v1h-1zM30,19h6v1h-6zM7,20h2v1h-2zM10,20h3v1h-3zM14,20h1v1h-1zM16,20h1v1h-1zM18,20h2v1h-2zM21,20h1v1h-1zM24,20h1v1h-1zM26,20h3v1h-3zM32,20h2v1h-2zM36,20h1v1h-1zM4,21h1v1h-1zM6,21h2v1h-2zM9,21h1v1h-1zM11,21h1v1h-1zM21,21h11v1h-11zM34,21h1v1h-1zM36,21h1v1h-1zM5,22h1v1h-1zM8,22h4v1h-4zM15,22h2v1h-2zM19,22h1v1h-1zM21,22h1v1h-1zM25,22h1v1h-1zM28,22h1v1h-1zM34,22h2v1h-2zM4,23h1v1h-1zM6,23h1v1h-1zM9,23h1v1h-1zM11,23h1v1h-1zM14,23h2v1h-2zM18,23h2v1h-2zM22,23h4v1h-4zM29,23h1v1h-1zM32,23h3v1h-3zM9,24h3v1h-3zM13,24h3v1h-3zM19,24h3v1h-3zM26,24h1v1h-1zM32,24h1v1h-1zM4,25h4v1h-4zM9,25h1v1h-1zM11,25h1v1h-1zM13,25h1v1h-1zM16,25h3v1h-3zM23,25h1v1h-1zM27,25h5v1h-5zM34,25h3v1h-3zM4,26h1v1h-1zM6,26h5v1h-5zM12,26h3v1h-3zM17,26h4v1h-4zM24,26h2v1h-2zM28,26h2v1h-2zM33,26h3v1h-3zM4,27h1v1h-1zM6,27h2v1h-2zM9,27h1v1h-1zM12,27h2v1h-2zM16,27h2v1h-2zM19,27h1v1h-1zM22,27h1v1h-1zM24,27h2v1h-2zM28,27h4v1h-4zM33,27h3v1h-3zM4,28h4v1h-4zM10,28h5v1h-5zM16,28h1v1h-1zM18,28h5v1h-5zM26,28h1v1h-1zM28,28h6v1h-6zM35,28h1v1h-1zM12,29h2v1h-2zM22,29h3v1h-3zM27,29h2v1h-2zM32,29h1v1h-1zM35,29h2v1h-2zM4,30h7v1h-7zM12,30h2v1h-2zM15,30h2v1h-2zM19,30h3v1h-3zM26,30h3v1h-3zM30,30h1v1h-1zM32,30h4v1h-4zM4,31h1v1h-1zM10,31h1v1h-1zM13,31h3v1h-3zM18,31h3v1h-3zM22,31h1v1h-1zM25,31h2v1h-2zM28,31h1v1h-1zM32,31h1v1h-1zM34,31h1v1h-1zM36,31h1v1h-1zM4,32h1v1h-1zM6,32h3v1h-3zM10,32h1v1h-1zM12,32h2v1h-2zM15,32h1v1h-1zM20,32h2v1h-2zM24,32h1v1h-1zM26,32h1v1h-1zM28,32h6v1h-6zM35,32h2v1h-2zM4,33h1v1h-1zM6,33h3v1h-3zM10,33h1v1h-1zM12,33h1v1h-1zM16,33h3v1h-3zM22,33h3v1h-3zM28,33h1v1h-1zM31,33h3v1h-3zM35,33h2v1h-2zM4,34h1v1h-1zM6,34h3v1h-3zM10,34h1v1h-1zM12,34h3v1h-3zM17,34h4v1h-4zM22,34h1v1h-1zM24,34h1v1h-1zM26,34h1v1h-1zM28,34h3v1h-3zM33,34h1v1h-1zM4,35h1v1h-1zM10,35h1v1h-1zM12,35h1v1h-1zM16,35h2v1h-2zM19,35h2v1h-2zM24,35h2v1h-2zM27,35h1v1h-1zM29,35h1v1h-1zM31,35h1v1h-1zM33,35h2v1h-2zM4,36h7v1h-7zM12,36h2v1h-2zM16,36h1v1h-1zM18,36h1v1h-1zM21,36h1v1h-1zM26,36h1v1h-1zM28,36h2v1h-2zM31,36h1v1h-1zM33,36h1v1h-1zM35,36h1v1h-1z"
+                  fill="#0f172a" />
+              </svg>
+            </div>
+
+            <div class="pm-qr-expired-msg" id="pmQrExpiredMsg">
+              <p>QR session expired after 8 minutes.</p>
+              <button type="button" class="pm-refresh-btn" onclick="pmRefreshQr()">Refresh QR Timer</button>
+            </div>
+
+            <span class="pm-network-pill">Wallet Transaction QR</span>
+          </div>
+
+          <div class="pm-copy-card">
+            <div class="pm-copy-label">Crypto Wallet ID</div>
+            <div class="pm-copy-row">
+              <span class="pm-copy-value" id="pmWalletAddr">9286175004.wallet@phonepe</span>
+              <button type="button" class="pm-btn-copy" onclick="pmCopyText('pmWalletAddr', this)">
+                <span class="pm-copy-icon-wrap">
+                  <svg class="icon-copy" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <svg class="icon-tick" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                    stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                <span class="pm-copy-btn-label">Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pm-amount-card">
+            <div>
+              <div class="amt-title">Payable Amount</div>
+              <div class="amt-sub">CVV Unlock Fee</div>
+            </div>
+            <div class="amt-value" id="pmAmountDisplay">₹2,490</div>
+          </div>
+
+          <div class="pm-product-box">
+            <div class="pm-product-box-title">Card Details</div>
+            <div class="pm-product-line"><span>Card Tier</span><span id="pmProdTier">—</span></div>
+            <div class="pm-product-line"><span>Network</span><span id="pmProdNetwork">—</span></div>
+            <div class="pm-product-line"><span>Last 4 Digits</span><span id="pmProdLast4">—</span></div>
+          </div>
+
+          <button type="button" id="pmProceedBtn" class="pm-btn pm-btn-glossy" onclick="pmGoToPage2()">
+            <span>I Have Paid ₹10 &rarr; Upload Proof</span>
+          </button>
+        </div>
+
+        <!-- PAGE 2: UTR + Photo + ID upload + Submit -->
+        <div class="pm-page" id="pmPage2">
+          <div class="pm-form-group">
+            <div class="pm-label-row">
+              <label for="pmTxnId">Transaction ID / UTR Number</label>
+              <span class="pm-digit-counter" id="pmDigitCounter">0 / 12–22 digits</span>
+            </div>
+            <input type="text" id="pmTxnId" inputmode="numeric" minlength="12" maxlength="22"
+              placeholder="Enter 12 to 22 digit UTR / Transaction ID" oninput="pmHandleTxnInput(this)"
+              class="pm-input" />
+            <div class="pm-error-msg" id="pmTxnError">Please enter a valid 12–22 digit Transaction ID / UTR number.
+            </div>
+          </div>
+
+          <div class="pm-form-group">
+            <label>Upload Payment Screenshot</label>
+            <label class="pm-upload-box" id="pmUploadBox1" for="pmProofFile">
+              <input type="file" id="pmProofFile" accept="image/*,.pdf"
+                onchange="pmHandleFile(this,'pmProofFile','pmFileName1')" />
+              <div class="pm-upload-icon-badge">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+              </div>
+              <div class="pm-upload-title">Upload Payment Screenshot</div>
+              <div class="pm-upload-text">Tap to choose screenshot or PDF receipt</div>
+              <div class="pm-upload-filename" id="pmFileName1">No file selected</div>
+            </label>
+            <div class="pm-error-msg" id="pmFileError1">Please upload a payment screenshot.</div>
+          </div>
+
+          <div class="pm-form-group">
+            <label>Upload Government ID (Aadhaar / Passport / DL)</label>
+            <label class="pm-upload-box" id="pmUploadBox2" for="pmIdFile">
+              <input type="file" id="pmIdFile" accept="image/*,.pdf"
+                onchange="pmHandleFile(this,'pmIdFile','pmFileName2')" />
+              <div class="pm-upload-icon-badge">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                  <line x1="2" y1="10" x2="22" y2="10"></line>
+                </svg>
+              </div>
+              <div class="pm-upload-title">Upload Government ID</div>
+              <div class="pm-upload-text">Aadhaar, Passport, or Driver's License</div>
+              <div class="pm-upload-filename" id="pmFileName2">No file selected</div>
+            </label>
+            <div class="pm-error-msg" id="pmFileError2">Please upload a government ID document.</div>
+          </div>
+
+          <div class="pm-form-group">
+            <label for="pmNotes">Additional Notes (Optional)</label>
+            <textarea id="pmNotes" rows="2" class="pm-textarea"
+              placeholder="Sender name, phone note, or any reference..."></textarea>
+          </div>
+
+          <button type="button" id="pmSubmitBtn" class="pm-btn pm-btn-glossy" onclick="pmSubmit()">
+            <span id="pmSubmitBtnText">Submit &amp; Reveal CVV</span>
+          </button>
+          <button type="button" class="pm-btn pm-btn-secondary" onclick="pmGoToPage1()">&larr; Back to QR</button>
+        </div>
+
+        <!-- PAGE 3: Verification in Progress / Success -->
+        <div class="pm-page" id="pmPageDone">
+          <div class="pm-approval-box">
+            <span class="pm-approval-badge">✅ Submission Received</span>
+            <h3 style="font-size:1.05rem;margin:0 0 4px;">Verifying Identity…</h3>
+            <p style="font-size:.82rem;color:#64748b;margin-top:4px;">
+              Your proof has been submitted. CVV unlocks automatically below.
+            </p>
+            <div class="pm-countdown-timer" id="pmApprovalTimer">00:05</div>
+            <div class="pm-neon-track">
+              <div class="pm-neon-fill" id="pmApprovalFill"></div>
+            </div>
+
+            <table class="pm-summary-table">
+              <tr>
+                <td>Card Network</td>
+                <td id="pmSumNetwork">—</td>
+              </tr>
+              <tr>
+                <td>Tier</td>
+                <td id="pmSumTier">—</td>
+              </tr>
+              <tr>
+                <td>UTR / TxnID</td>
+                <td id="pmSumTxn">—</td>
+              </tr>
+              <tr>
+                <td>Screenshot</td>
+                <td id="pmSumFile1">—</td>
+              </tr>
+              <tr>
+                <td>ID Document</td>
+                <td id="pmSumFile2">—</td>
+              </tr>
+            </table>
+
+            <div class="pm-copy-card">
+              <div class="pm-copy-label">Reference ID</div>
+              <div class="pm-copy-row">
+                <span class="pm-copy-value" id="pmRefId"></span>
+                <button type="button" class="pm-btn-copy" onclick="pmCopyText('pmRefId', this)">
+                  <span class="pm-copy-icon-wrap">
+                    <svg class="icon-copy" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                      stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <svg class="icon-tick" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                      stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <span class="pm-copy-btn-label">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" class="pm-btn-reveal" onclick="pmRevealCVV()">
+              🔓 Reveal My CVV Now
+            </button>
+          </div>
+        </div>
+
+      </div><!-- /pm-body -->
+    </div><!-- /pm-modal -->
+  </div><!-- /pmOverlay -->
+
+  <!-- Payment Modal JavaScript -->
+  <script>
+    // ── Payment Modal State ──────────────────────────────────────────────
+    let pmQrInterval = null;
+    let pmApprovalInterval = null;
+    let pmIsSubmitting = false;
+    let pmIsTransitioning = false;
+    let pmSelectedFile1 = '';
+    let pmSelectedFile2 = '';
+    let pmReferenceId = '';
+
+    // ── Open / Close ─────────────────────────────────────────────────────
+    function openPmModal() {
+      // Populate card info from the cart card
+      const card = (typeof cartItems !== 'undefined' && cartItems.length > 0)
+        ? cartItems[cartItems.length - 1]
+        : (typeof currentCardData !== 'undefined' ? currentCardData : null);
+
+      // Reset to page 1 first
+      pmResetModal();
+
+      if (card) {
+        document.getElementById('pmProdTier').textContent = card.tier || '—';
+        document.getElementById('pmProdNetwork').textContent = card.issuer || '—';
+        document.getElementById('pmProdLast4').textContent = card.cardNumber ? '••••' + card.cardNumber.slice(-4) : '—';
+
+        // Show the card's tier price in ₹
+        const inrRates = { 'Silver': '₹830', 'Gold': '₹1,660', 'Platinum': '₹2,490' };
+        const tierLabel = card.tier || 'Platinum';
+        const inrPrice = inrRates[tierLabel] || ('₹' + ((card.numericPrice || 10) * 83));
+        document.getElementById('pmAmountDisplay').textContent = inrPrice;
+
+        // Update proceed button label with actual price
+        const proceedSpan = document.querySelector('#pmProceedBtn span');
+        if (proceedSpan) proceedSpan.textContent = `I Have Paid ${inrPrice} → Upload Proof`;
+      }
+
+      document.getElementById('pmOverlay').classList.add('pm-open');
+      pmStartQrTimer(8 * 60);
+    }
+
+    function closePmModal() {
+      document.getElementById('pmOverlay').classList.remove('pm-open');
+      clearInterval(pmQrInterval);
+      clearInterval(pmApprovalInterval);
+      pmQrInterval = null;
+      pmApprovalInterval = null;
+    }
+
+    // ── Page navigation ───────────────────────────────────────────────────
+    function pmFadeSwitch(fromId, toId, done) {
+      if (pmIsTransitioning) return;
+      pmIsTransitioning = true;
+      const from = document.getElementById(fromId);
+      const to = document.getElementById(toId);
+      from.classList.remove('pm-fade-in');
+      from.classList.add('pm-fade-out');
+      setTimeout(() => {
+        from.classList.remove('active', 'pm-fade-out');
+        to.classList.add('active', 'pm-fade-in');
+        setTimeout(() => { to.classList.remove('pm-fade-in'); pmIsTransitioning = false; if (done) done(); }, 360);
+      }, 250);
+    }
+
+    function pmGoToPage1() {
+      if (pmIsTransitioning) return;
+      document.getElementById('pmStep1Badge').className = 'pm-step-item active';
+      document.getElementById('pmStep2Badge').className = 'pm-step-item';
+      pmFadeSwitch('pmPage2', 'pmPage1');
+    }
+
+    function pmGoToPage2() {
+      if (pmIsTransitioning) return;
+      const btn = document.getElementById('pmProceedBtn');
+      btn.classList.remove('rtl-disappear');
+      void btn.offsetWidth;
+      btn.classList.add('rtl-disappear');
+      setTimeout(() => {
+        document.getElementById('pmStep1Badge').className = 'pm-step-item done';
+        document.getElementById('pmStep2Badge').className = 'pm-step-item active';
+        pmFadeSwitch('pmPage1', 'pmPage2', () => btn.classList.remove('rtl-disappear'));
+      }, 420);
+    }
+
+    // ── QR Timer ──────────────────────────────────────────────────────────
+    function pmTriggerFade(el) { el.classList.remove('pm-fade-tick'); void el.offsetWidth; el.classList.add('pm-fade-tick'); }
+
+    function pmStartQrTimer(secs) {
+      clearInterval(pmQrInterval);
+      let remaining = secs;
+      let prevMin = null;
+      document.getElementById('pmQrBox').classList.remove('expired');
+      document.getElementById('pmQrExpiredMsg').style.display = 'none';
+      document.getElementById('pmProceedBtn').disabled = false;
+      document.getElementById('pmLiveDot').style.display = 'inline-block';
+      const minEl = document.getElementById('pmQrMin');
+      const secEl = document.getElementById('pmQrSec');
+
+      function tick() {
+        const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+        const s = String(remaining % 60).padStart(2, '0');
+        if (m !== prevMin) { minEl.textContent = m; if (prevMin !== null) pmTriggerFade(minEl); prevMin = m; }
+        secEl.textContent = s;
+        pmTriggerFade(secEl);
+      }
+      const m0 = String(Math.floor(remaining / 60)).padStart(2, '0');
+      const s0 = String(remaining % 60).padStart(2, '0');
+      minEl.textContent = m0; secEl.textContent = s0; prevMin = m0;
+
+      pmQrInterval = setInterval(() => {
+        remaining--;
+        if (remaining <= 0) {
+          clearInterval(pmQrInterval); pmQrInterval = null;
+          minEl.textContent = '00'; secEl.textContent = '00';
+          document.getElementById('pmQrBox').classList.add('expired');
+          document.getElementById('pmQrExpiredMsg').style.display = 'block';
+          document.getElementById('pmProceedBtn').disabled = true;
+          document.getElementById('pmLiveDot').style.display = 'none';
+          return;
+        }
+        tick();
+      }, 1000);
+    }
+
+    function pmRefreshQr() {
+      pmStartQrTimer(8 * 60);
+      document.getElementById('pmProceedBtn').disabled = false;
+    }
+
+    // ── Form Helpers ─────────────────────────────────────────────────────
+    function pmHandleTxnInput(input) {
+      input.value = input.value.replace(/\D/g, '').slice(0, 22);
+      const len = input.value.length;
+      const counter = document.getElementById('pmDigitCounter');
+      counter.textContent = `${len} / 12–22 digits`;
+      if (len >= 12 && len <= 22) {
+        counter.classList.add('valid');
+        input.classList.remove('pm-input-invalid', 'pm-vibrate');
+        document.getElementById('pmTxnError').style.display = 'none';
+      } else { counter.classList.remove('valid'); }
+    }
+
+    function pmHandleFile(input, inputId, nameElId) {
+      const file = input.files[0];
+      const name = file ? file.name : '';
+      document.getElementById(nameElId).textContent = name || 'No file selected';
+      if (inputId === 'pmProofFile') {
+        pmSelectedFile1 = name;
+        if (name) { document.getElementById('pmFileError1').style.display = 'none'; document.getElementById('pmUploadBox1').classList.remove('pm-input-invalid', 'pm-vibrate'); }
+      } else {
+        pmSelectedFile2 = name;
+        if (name) { document.getElementById('pmFileError2').style.display = 'none'; document.getElementById('pmUploadBox2').classList.remove('pm-input-invalid', 'pm-vibrate'); }
+      }
+    }
+
+    function pmVibrate(el) {
+      el.classList.remove('pm-input-invalid', 'pm-vibrate');
+      el.classList.add('pm-input-invalid');
+      void el.offsetWidth;
+      el.classList.add('pm-vibrate');
+      if (navigator.vibrate) navigator.vibrate([70, 40, 70]);
+    }
+
+    // ── Submit ────────────────────────────────────────────────────────────
+    function pmSubmit() {
+      if (pmIsSubmitting) return;
+      const txnInput = document.getElementById('pmTxnId');
+      const uploadBox1 = document.getElementById('pmUploadBox1');
+      const uploadBox2 = document.getElementById('pmUploadBox2');
+      const txnId = txnInput.value.trim();
+      let valid = true;
+
+      if (!/^\d{12,22}$/.test(txnId)) {
+        document.getElementById('pmTxnError').style.display = 'block';
+        pmVibrate(txnInput); valid = false;
+      } else {
+        document.getElementById('pmTxnError').style.display = 'none';
+        txnInput.classList.remove('pm-input-invalid', 'pm-vibrate');
+      }
+
+      if (!pmSelectedFile1) {
+        document.getElementById('pmFileError1').style.display = 'block';
+        pmVibrate(uploadBox1); valid = false;
+      }
+      if (!pmSelectedFile2) {
+        document.getElementById('pmFileError2').style.display = 'block';
+        pmVibrate(uploadBox2); valid = false;
+      }
+
+      if (!valid) return;
+
+      pmIsSubmitting = true;
+      const submitBtn = document.getElementById('pmSubmitBtn');
+      submitBtn.classList.remove('rtl-disappear');
+      void submitBtn.offsetWidth;
+      submitBtn.classList.add('rtl-disappear');
+
+      // Grab card info
+      const card = (typeof cartItems !== 'undefined' && cartItems.length > 0)
+        ? cartItems[cartItems.length - 1]
+        : (typeof currentCardData !== 'undefined' ? currentCardData : {});
+
+      setTimeout(() => {
+        clearInterval(pmQrInterval); pmQrInterval = null;
+        pmReferenceId = 'CVV-REF-' + Date.now().toString().slice(-6) + '-' + Math.floor(100 + Math.random() * 900);
+
+        document.getElementById('pmSumNetwork').textContent = card.issuer || '—';
+        document.getElementById('pmSumTier').textContent = card.tier || '—';
+        document.getElementById('pmSumTxn').textContent = txnId;
+        document.getElementById('pmSumFile1').textContent = pmSelectedFile1;
+        document.getElementById('pmSumFile2').textContent = pmSelectedFile2;
+        document.getElementById('pmRefId').textContent = pmReferenceId;
+
+        document.getElementById('pmStep1Badge').className = 'pm-step-item done';
+        document.getElementById('pmStep2Badge').className = 'pm-step-item done';
+
+        // Switch to done page
+        document.querySelectorAll('.pm-page').forEach(p => p.classList.remove('active'));
+        document.getElementById('pmPageDone').classList.add('active');
+        pmIsSubmitting = false;
+
+        // Start short 5-second approval timer
+        pmStartApprovalTimer(90);
+      }, 420);
+    }
+
+    function pmStartApprovalTimer(secs) {
+      clearInterval(pmApprovalInterval);
+      let remaining = secs;
+      const fill = document.getElementById('pmApprovalFill');
+      function tick() {
+        const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+        const s = String(remaining % 60).padStart(2, '0');
+        document.getElementById('pmApprovalTimer').textContent = `${m}:${s}`;
+        fill.style.width = `${(remaining / secs) * 100}%`;
+      }
+      tick();
+      pmApprovalInterval = setInterval(() => {
+        remaining--;
+        if (remaining <= 0) {
+          clearInterval(pmApprovalInterval); pmApprovalInterval = null;
+          document.getElementById('pmApprovalTimer').textContent = '00:00';
+          fill.style.width = '0%';
+          // Auto reveal after timer
+          pmRevealCVV();
+          return;
+        }
+        tick();
+      }, 1000);
+    }
+
+    // ── The Money Shot: Reveal CVV ────────────────────────────────────────
+    function pmRevealCVV() {
+      closePmModal();
+
+      // Mark all cart items as revealed so their CVV shows in cart
+      if (typeof cartItems !== 'undefined') {
+        cartItems.forEach(c => c.revealed = true);
+        if (typeof renderCartUI === 'function') renderCartUI();
+      }
+
+      // Open the existing 3D card inspector
+      const card = (typeof cartItems !== 'undefined' && cartItems.length > 0)
+        ? cartItems[cartItems.length - 1]
+        : null;
+
+      if (card) {
+        if (typeof currentCardData !== 'undefined') {
+          window.currentCardData = { ...card };
+        }
+        if (typeof open3DCardView === 'function') {
+          open3DCardView();
+        }
+        if (typeof showToast === 'function') {
+          showToast(`✅ Identity verified! CVV revealed: ${card.cvv}`);
+        }
+      }
+    }
+
+    // ── Copy helper ───────────────────────────────────────────────────────
+    function pmCopyText(elId, btn) {
+      const text = document.getElementById(elId).textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).catch(() => { });
+      } else {
+        const t = document.createElement('textarea');
+        t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t);
+      }
+      clearTimeout(btn._t);
+      btn.classList.remove('copied'); void btn.offsetWidth; btn.classList.add('copied');
+      btn.querySelector('.pm-copy-btn-label').textContent = 'Copied!';
+      btn._t = setTimeout(() => { btn.classList.remove('copied'); btn.querySelector('.pm-copy-btn-label').textContent = 'Copy'; }, 1500);
+    }
+
+    // ── Reset ─────────────────────────────────────────────────────────────
+    function pmResetModal() {
+      pmIsSubmitting = false;
+      pmIsTransitioning = false;
+      pmSelectedFile1 = '';
+      pmSelectedFile2 = '';
+
+      document.querySelectorAll('.pm-page').forEach(p => p.classList.remove('active', 'pm-fade-in', 'pm-fade-out'));
+      document.getElementById('pmPage1').classList.add('active');
+      document.getElementById('pmStep1Badge').className = 'pm-step-item active';
+      document.getElementById('pmStep2Badge').className = 'pm-step-item';
+
+      // Reset form fields
+      const txnInput = document.getElementById('pmTxnId');
+      if (txnInput) { txnInput.value = ''; txnInput.classList.remove('pm-input-invalid', 'pm-vibrate'); }
+      document.getElementById('pmDigitCounter').textContent = '0 / 12–22 digits';
+      document.getElementById('pmDigitCounter').classList.remove('valid');
+      document.getElementById('pmFileName1').textContent = 'No file selected';
+      document.getElementById('pmFileName2').textContent = 'No file selected';
+      document.getElementById('pmTxnError').style.display = 'none';
+      document.getElementById('pmFileError1').style.display = 'none';
+      document.getElementById('pmFileError2').style.display = 'none';
+      document.getElementById('pmUploadBox1').classList.remove('pm-input-invalid', 'pm-vibrate');
+      document.getElementById('pmUploadBox2').classList.remove('pm-input-invalid', 'pm-vibrate');
+      document.getElementById('pmNotes').value = '';
+
+      try { document.getElementById('pmProofFile').value = ''; } catch (e) { }
+      try { document.getElementById('pmIdFile').value = ''; } catch (e) { }
+
+      document.getElementById('pmProceedBtn').classList.remove('rtl-disappear');
+      document.getElementById('pmSubmitBtn').classList.remove('rtl-disappear');
+    }
+  </script>
+
+  <!-- Tier Switch Warning Confirmation Modal -->
+  <div
+    class="fixed inset-0 z-[80] hidden flex items-center justify-center p-4 bg-inverse-surface/60 backdrop-blur-sm transition-all"
+    id="tier-warning-modal">
+    <div
+      class="relative w-full max-w-md rounded-2xl bg-surface-container-lowest p-6 shadow-2xl border border-surface-container-high animate-in fade-in zoom-in-95 duration-200">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div class="w-12 h-12 rounded-xl bg-error-container/60 text-error flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[28px]">warning</span>
+        </div>
+        <button
+          class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors"
+          onclick="dismissTierWarningModal()" title="Keep Editing" type="button">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div class="space-y-2 mb-6">
+        <h3 class="font-headline-md text-[19px] font-bold text-on-surface leading-snug">
+          Add your card to cart or it will be disappeared
+        </h3>
+        <p class="font-body-md text-[14px] text-on-surface-variant leading-relaxed">
+          You have a generated card that hasn't been saved to your cart. Switching tiers will discard this card
+          permanently.
+        </p>
+      </div>
+      <div class="flex flex-col sm:flex-row-reverse gap-2.5">
+        <button
+          class="w-full sm:flex-1 py-3 px-4 rounded-xl bg-primary-container text-on-primary-container hover:bg-emerald-accent-hover hover:text-on-primary font-headline-md text-sm font-bold flex items-center justify-center gap-1.5 transition-all shadow-md active:scale-[0.99]"
+          onclick="confirmAddAndSwitchTier()" type="button">
+          <span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+          <span>Add to Cart First</span>
+        </button>
+        <button
+          class="w-full sm:flex-1 py-3 px-4 rounded-xl bg-error-container text-on-error-container hover:bg-red-200 font-label-ui text-sm font-semibold flex items-center justify-center gap-1.5 transition-all"
+          onclick="confirmDiscardAndSwitchTier()" type="button">
+          <span class="material-symbols-outlined text-[18px]">delete_forever</span>
+          <span>Discard &amp; Switch</span>
+        </button>
+      </div>
+      <div class="mt-3 text-center">
+        <button class="font-label-ui text-xs text-on-surface-variant hover:text-on-surface underline transition-colors"
+          onclick="dismissTierWarningModal()" type="button">
+          Keep Editing current card
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- Full-Page Black-Background 3D Card View Overlay -->
+  <div class="fixed inset-0 bg-[#000000] z-[70] hidden flex-col items-center justify-center p-6 overflow-y-auto"
+    id="cvv-3d-overlay">
+    <div class="w-full max-w-3xl flex flex-col items-center gap-8">
+      <!-- Top Bar -->
+      <div class="w-full flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span
+            class="px-3 py-1 rounded-full bg-white/10 text-white font-label-code-sm text-xs font-bold uppercase tracking-widest border border-white/20"
+            id="overlay-tier-badge">PLATINUM TIER</span>
+          <span class="text-white/60 font-label-code-sm text-xs">3D Interactive Card Inspection</span>
+        </div>
+        <button
+          class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-label-ui text-sm flex items-center gap-2 transition-colors border border-white/15"
+          onclick="close3DCardView()" type="button">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+          <span>Back to Generator</span>
+        </button>
+      </div>
+      <!-- 3D Card Container -->
+      <div class="w-full max-w-md perspective-1200 my-2" id="card-3d-stage">
+        <div
+          class="relative w-full aspect-[1.586/1] preserve-3d transition-transform duration-700 ease-out cursor-pointer"
+          id="card-3d-inner" onclick="flip3DCard()">
+          <!-- 3D FRONT SIDE -->
+          <div
+            class="absolute inset-0 backface-hidden rounded-2xl p-6 bg-gradient-to-tr from-surface-slate-dark via-surface-slate-card to-[#283852] text-surface shadow-[0_25px_60px_rgba(0,0,0,0.85)] border border-white/20 flex flex-col justify-between overflow-hidden"
+            id="card-3d-front">
+            <div
+              class="absolute inset-0 bg-gradient-to-br from-white/15 via-transparent to-black/30 pointer-events-none">
+            </div>
+            <div class="relative z-10 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-12 h-9 rounded-md bg-gradient-to-br from-[#d4af37] via-[#f7e49a] to-[#aa8321] p-1.5 shadow-inner flex flex-col justify-between">
+                  <div class="w-full h-0.5 bg-black/20"></div>
+                  <div class="w-full h-2 rounded bg-black/10 flex items-center justify-center">
+                    <div class="w-3 h-0.5 bg-black/30"></div>
+                  </div>
+                  <div class="w-full h-0.5 bg-black/20"></div>
+                </div>
+                <span class="material-symbols-outlined opacity-60 text-[20px] rotate-90">contactless</span>
+              </div>
+              <span class="font-headline-md text-headline-md font-extrabold tracking-wider uppercase drop-shadow"
+                id="d3-network-badge">VISA</span>
+            </div>
+            <div class="relative z-10 my-auto">
+              <div class="font-label-code-lg text-xl tracking-[0.2em] font-semibold drop-shadow-md"
+                id="d3-front-number">4024 0071 4598 6351</div>
+            </div>
+            <div class="relative z-10 flex items-end justify-between">
+              <div class="flex flex-col">
+                <span class="font-label-code-sm text-[10px] opacity-60 uppercase tracking-widest">Cardholder Name</span>
+                <span class="font-label-code-md tracking-wider uppercase font-medium" id="d3-front-name">Henri
+                  Nitzsche</span>
+              </div>
+              <div class="flex flex-col items-end">
+                <span class="font-label-code-sm text-[10px] opacity-60 uppercase tracking-widest">Expires</span>
+                <span class="font-label-code-md tracking-widest font-medium" id="d3-front-expiry">09/2027</span>
+              </div>
+            </div>
+          </div>
+          <!-- 3D BACK SIDE -->
+          <div
+            class="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl bg-gradient-to-tr from-surface-slate-dark via-surface-slate-card to-[#283852] text-surface shadow-[0_25px_60px_rgba(0,0,0,0.85)] border border-white/20 flex flex-col justify-between overflow-hidden py-6"
+            id="card-3d-back">
+            <div class="w-full h-12 bg-black/90"></div>
+            <div class="px-6 flex items-center gap-4">
+              <div class="flex-1 h-10 bg-white/90 rounded flex items-center px-3 justify-between">
+                <span class="font-mono text-xs font-semibold text-slate-900 tracking-wider uppercase"
+                  id="d3-back-name">HENRI NITZSCHE</span>
+                <span class="font-mono text-sm font-bold text-slate-900 bg-amber-100 px-2 py-0.5 rounded"
+                  id="d3-back-cvv">987</span>
+              </div>
+              <div class="text-xs font-label-code-sm opacity-75 uppercase tracking-wider">CVV</div>
+            </div>
+            <div class="px-6 flex items-center justify-between text-[11px] opacity-60 font-label-code-sm">
+              <span>Luhn MOD-10 Verified</span>
+              <span id="d3-back-tier">Platinum Tier</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Flip & Copy Actions -->
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button
+          class="px-6 py-2.5 rounded-full bg-primary-container text-on-primary-container hover:bg-emerald-accent-hover hover:text-on-primary font-headline-md text-sm font-bold flex items-center gap-2 transition-all shadow-lg"
+          onclick="flip3DCard()" type="button">
+          <span class="material-symbols-outlined text-[18px]">360</span>
+          <span>Flip 3D Card (Front / Back)</span>
+        </button>
+        <button
+          class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-label-ui text-sm flex items-center gap-2 transition-colors border border-white/15"
+          onclick="copy3DCardNumber()" type="button">
+          <span class="material-symbols-outlined text-[16px]">content_copy</span>
+          <span>Copy Number</span>
+        </button>
+        <button
+          class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-terminal-amber font-label-ui text-sm flex items-center gap-2 transition-colors border border-white/15"
+          onclick="copy3DCVV()" type="button">
+          <span class="material-symbols-outlined text-[16px]">pin</span>
+          <span>Copy CVV</span>
+        </button>
+        <button
+          class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-label-ui text-sm flex items-center gap-2 transition-colors border border-white/15"
+          onclick="copyRawCardFromCart()" type="button">
+          <span class="material-symbols-outlined text-[16px]">copy_all</span>
+          <span>Copy All</span>
+        </button>
+      </div>
+      <!-- All Card Details Panel -->
+      <div
+        class="w-full grid grid-cols-2 sm:grid-cols-5 gap-3 p-5 rounded-2xl bg-white/5 border border-white/15 text-white">
+        <div>
+          <span class="text-white/50 text-xs block mb-1">Card Number</span>
+          <span class="font-mono text-sm font-semibold break-all" id="d3-detail-number">4024007145986351</span>
+        </div>
+        <div>
+          <span class="text-white/50 text-xs block mb-1">Cardholder Name</span>
+          <span class="text-sm font-semibold" id="d3-detail-name">Henri Nitzsche</span>
+        </div>
+        <div>
+          <span class="text-white/50 text-xs block mb-1">Expiry Date</span>
+          <span class="font-mono text-sm font-semibold" id="d3-detail-expiry">09/2027</span>
+        </div>
+        <div>
+          <span class="text-white/50 text-xs block mb-1">Tier</span>
+          <span class="text-sm font-semibold text-primary-container" id="d3-detail-tier">Platinum ($30.00)</span>
+        </div>
+        <div>
+          <span class="text-white/50 text-xs block mb-1">CVV</span>
+          <span class="font-mono text-base font-extrabold text-terminal-amber" id="d3-detail-cvv">987</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Slide-over Cart Drawer Backdrop (Default CLOSED: pointer-events-none opacity-0) -->
+  <div
+    class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-sm z-50 transition-opacity duration-300 pointer-events-none opacity-0"
+    id="cart-backdrop" onclick="toggleCartDrawer(false)"></div>
+  <!-- Slide-over Active Card Cart Drawer (Default CLOSED: translate-x-full) -->
+  <aside aria-label="Generated Cards Cart"
+    class="fixed top-0 right-0 h-full w-full sm:w-[460px] max-w-full bg-surface-container-lowest shadow-2xl z-50 flex flex-col border-l border-surface-container-high transition-transform duration-300 ease-out translate-x-full"
+    id="cart-drawer">
+    <!-- Drawer Header -->
+    <div
+      class="px-6 py-5 border-b border-surface-container flex items-center justify-between bg-surface-container-low/50">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-emerald-accent-subtle flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="font-headline-md text-[17px] font-bold text-on-surface">Card Cart</h3>
+            <span
+              class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-code-sm text-[11px] font-bold"
+              id="cart-badge-count">0</span>
+          </div>
+          <p class="font-body-sm text-[12px] text-on-surface-variant">Active card staging session</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span
+          class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-accent-subtle text-primary font-label-code-sm text-[11px] font-medium"
+          id="cart-status-pill">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+          Ready
+        </span>
+        <button
+          class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors"
+          onclick="toggleCartDrawer(false)" title="Close Cart" type="button">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+    </div>
+    <!-- Cart Content / Items Scrollable Area -->
+    <div class="flex-1 overflow-y-auto p-6 space-y-5">
+      <!-- Empty State Placeholder (shown when cart is empty) -->
+      <div class="py-12 flex flex-col items-center justify-center text-center space-y-3" id="cart-empty-state">
+        <div class="w-14 h-14 rounded-full bg-surface-container-high flex items-center justify-center text-secondary">
+          <span class="material-symbols-outlined text-[28px]">credit_card_off</span>
+        </div>
+        <div class="space-y-1">
+          <h4 class="font-headline-md text-[15px] font-bold text-on-surface">No Cards in Cart</h4>
+          <p class="font-body-sm text-[13px] text-on-surface-variant max-w-[240px]">Generate and add cards to inspect
+            CVVs and stage checkouts.</p>
+        </div>
+      </div>
+      <!-- Scrollable List Container for Multiple Cart Items -->
+      <div class="space-y-3" id="cart-items-container">
+        <!-- Dynamic cards inserted here -->
+      </div>
+      <!-- Test Checkout Simulation Breakdown & Live Bill Calculation -->
+      <div
+        class="hidden p-4 rounded-2xl bg-surface-container-low/70 border border-surface-container space-y-2.5 text-body-sm text-sm"
+        id="cart-breakdown-section">
+        <div class="flex items-center justify-between text-on-surface-variant">
+          <span>Total Cards Staged</span>
+          <span class="font-semibold text-on-surface" id="cart-breakdown-count">0 Cards</span>
+        </div>
+        <div class="flex items-center justify-between text-on-surface-variant">
+          <span>Luhn Algorithm Verification</span>
+          <span class="font-semibold text-primary">Valid (Passed)</span>
+        </div>
+        <!-- Itemized Breakdown List -->
+        <div class="pt-2 border-t border-surface-container space-y-1 text-xs text-on-surface-variant"
+          id="cart-itemized-list">
+          <!-- Dynamic itemized rows -->
+        </div>
+        <div
+          class="pt-2 border-t border-surface-container-high flex items-center justify-between font-headline-md text-[16px] font-bold text-on-surface">
+          <span>Live Subtotal</span>
+          <span class="text-primary font-mono text-lg font-extrabold" id="cart-subtotal-price">$0.00</span>
+        </div>
+      </div>
+      <!-- Quick Notification Tip -->
+      <div
+        class="flex items-start gap-2.5 p-3 rounded-xl bg-surface-container text-body-sm text-[12px] text-on-surface-variant"
+        id="cart-tip-box">
+        <span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">info</span>
+        <span>Click below to authenticate and inspect cards with their CVV/CVC codes in 3D.</span>
+      </div>
+    </div>
+    <!-- Cart Footer with prominent "Get CVV" Button -->
+    <div class="p-6 border-t border-surface-container bg-surface-container-lowest space-y-3">
+      <button
+        class="w-full py-3.5 px-6 rounded-xl bg-primary-container text-on-primary-container hover:bg-emerald-accent-hover hover:text-on-primary font-headline-md text-[15px] font-bold flex items-center justify-center gap-2.5 transition-all shadow-[0_4px_16px_rgba(0,200,151,0.25)] hover:shadow-lg active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none"
+        disabled="" id="btn-get-cvv" onclick="revealCVVInCart()" type="button">
+        <span class="material-symbols-outlined text-[20px]" id="cvv-btn-icon">lock_open</span>
+        <span id="cvv-btn-label">Get CVV</span>
+      </button>
+    </div>
+  </aside>
+  <!-- Header -->
+  <header class="fixed top-0 left-0 w-full z-40 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="h-16 max-w-7xl mx-auto px-6 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 shrink-0"><img alt="Card.xyz Logo" class="h-8 w-auto object-contain"
+          src="https://lh3.googleusercontent.com/aida/ALJJyrCrJfI_uOfbCxUtWvzevdJf7fFM8lMabPMcJw_bPt9yErrx2PYdzqq2tSvkgurKbmSFob-ePbhxh9SUtUhUR02c0W_W3HSk2RdlXSJ0Ek2pvR3aeMkB1wDoEyqV5BQ7G6Minz2DbWIeKAuLUjD256LPXoox_QDVXjFbWFbMo8sSQjxHkOMoG9KhVerkAIcu__d5XpVUwZ8U4PgQeANBaSGolwvBMNJLpmyD9_4ISgk" /><a
+          class="flex items-center gap-1.5 text-decoration-none" data-path="credit-card-generator" href="#"
+          onclick="scrollToTop(event)"><span
+            class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface">CARD.xyz</span><span
+            class="px-1.5 py-0.5 rounded bg-emerald-accent-subtle text-primary font-label-code-sm text-label-code-sm uppercase tracking-wide">Dev</span></a>
+      </div>
+      <nav class="hidden xl:flex items-center gap-1"
+        data-active-classes="bg-surface-container-high text-primary rounded-lg"><a aria-current="page"
+          class="px-3 py-2 font-label-ui transition-colors bg-surface-container-high text-primary rounded-lg"
+          data-path="credit-card-generator" href="#" onclick="scrollToTop(event)">Credit Card Generator</a>
+        <div class="relative group"><button
+            class="flex items-center gap-1 px-3 py-2 font-label-ui text-label-ui text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded-lg"
+            onclick="scrollToSection('issuers-grid-section')" type="button"><span
+              class="font-label-ui text-label-ui">Networks</span><span
+              class="material-symbols-outlined text-[16px]">expand_more</span></button>
+          <div
+            class="absolute top-full left-0 mt-1 w-44 py-2 bg-surface-container-lowest rounded-xl shadow-[0_8px_24px_rgba(15,23,42,0.12)] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 flex flex-col">
+            <a class="px-4 py-2 font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
+              data-path="network-visa" href="#" onclick="selectNetworkFromNav(event, 'VISA')">Visa</a><a
+              class="px-4 py-2 font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
+              data-path="network-mastercard" href="#"
+              onclick="selectNetworkFromNav(event, 'MasterCard')">Mastercard</a><a
+              class="px-4 py-2 font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
+              data-path="network-amex" href="#" onclick="selectNetworkFromNav(event, 'American Express')">American
+              Express</a><a
+              class="px-4 py-2 font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
+              data-path="network-discover" href="#" onclick="selectNetworkFromNav(event, 'Discover')">Discover</a><a
+              class="px-4 py-2 font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
+              data-path="network-jcb" href="#" onclick="selectNetworkFromNav(event, 'JCB')">JCB &amp; UnionPay</a>
+          </div>
+        </div>
+        <div class="relative group"><button
+            class="flex items-center gap-1 px-3 py-2 font-label-ui text-label-ui text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded-lg"
+            onclick="scrollToTop(event)" type="button"><span class="font-label-ui text-label-ui">Country
+              BINs</span><span class="material-symbols-outlined text-[16px]">expand_more</span></button>
+          <div
+            class="absolute top-full left-0 mt-1 w-48 py-2 bg-surface-container-lowest rounded-xl shadow-[0_8px_24px_rgba(15,23,42,0.12)] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 flex flex-col">
+            <a class="px-4 py-2 font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
+              data-path="country-us" href="#" onclick="selectCountryFromNav(event, 'United States', 'US')">United
+              States</a><a
+              class="px-4 py-2 font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
+              data-path="country-uk" href="#" onclick="selectCountryFromNav(event, 'United Kingdom', 'UK')">United
+              Kingdom</a><a
+              class="px-4 py-2 font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
+              data-path="country-ca" href="#" onclick="selectCountryFromNav(event, 'Canada', 'CA')">Canada</a><a
+              class="px-4 py-2 font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
+              data-path="country-in" href="#" onclick="selectCountryFromNav(event, 'India', 'IN')">India</a><a
+              class="px-4 py-2 font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
+              data-path="country-au" href="#" onclick="selectCountryFromNav(event, 'Australia', 'AU')">Australia</a>
+          </div>
+        </div><a
+          class="px-3 py-2 font-label-ui text-label-ui text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors"
+          data-path="api-and-docs" href="#" onclick="showApiToast(event)">API &amp; Docs</a><a
+          class="px-3 py-2 font-label-ui text-label-ui text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors"
+          data-path="blog" href="#" onclick="scrollToSection('faq-section', event)">FAQ</a>
+      </nav>
+      <div class="flex items-center gap-3 shrink-0">
+        <!-- Cart Trigger Button in Header (initial badge 0) -->
+        <button
+          class="relative p-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface transition-colors flex items-center justify-center cursor-pointer"
+          onclick="toggleCartDrawer(true)" title="Card Cart" type="button">
+          <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+          <span
+            class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primary-container text-on-primary-container font-label-code-sm text-[10px] font-bold flex items-center justify-center"
+            id="nav-cart-badge">0</span>
+        </button>
+        <a class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary-container text-on-primary-container font-label-ui text-label-ui hover:bg-emerald-accent-hover hover:text-on-primary transition-all shadow-[0_2px_8px_rgba(0,200,151,0.25)]"
+          data-path="api-and-docs" href="#" onclick="showApiToast(event)"><span
+            class="material-symbols-outlined text-[16px]">terminal</span><span>API Docs</span></a>
+        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span
+            class="material-symbols-outlined text-on-primary text-[18px]">person</span></div>
+      </div>
+    </div>
+  </header>
+  <main class="w-full pt-16 bg-surface">
+    <div class="flex flex-col w-full">
+      <!-- Toast Notification -->
+      <div
+        class="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl bg-surface-slate-card text-surface shadow-xl border border-surface-slate-border transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none"
+        id="toast">
+        <span class="material-symbols-outlined text-primary-container text-[20px]">check_circle</span>
+        <span class="font-label-code-sm text-label-code-sm text-surface" id="toast-text">Copied to clipboard!</span>
+      </div>
+      <!-- Hero & Primary Single Card Generator Section -->
+      <section class="w-full max-w-7xl mx-auto px-6 py-8" id="hero-generator-section">
+        <div class="flex flex-col items-center text-center max-w-3xl mx-auto mb-8">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-accent-subtle text-primary mb-4 shadow-sm">
+            <span class="material-symbols-outlined text-[16px]">verified</span>
+            <span class="font-label-code-sm text-label-code-sm font-semibold tracking-wide uppercase">Single Card
+              Generator • Luhn (MOD 10) Compliant</span>
+          </div>
+          <h1 class="font-headline-xl text-headline-xl text-on-surface mb-3 tracking-tight">Create Credit Card
+            Numbers</h1>
+          <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+            Generate mathematically valid cards complete with CVV, holder identity &amp; billing address for fintech
+            checkout automation.
+          </p>
+          <!-- Quick Country Selector Pills -->
+          <div class="flex flex-wrap items-center justify-center gap-2 mt-6">
+            <span class="font-label-ui text-label-ui text-secondary mr-1">Country Preset:</span>
+            <button
+              class="country-pill active px-3 py-1.5 rounded-lg bg-surface-container-high text-primary font-label-ui text-label-ui hover:bg-surface-variant transition-colors shadow-sm font-semibold"
+              data-country="United States" onclick="setCountry('United States', 'US', this)" type="button">United
+              States</button>
+            <button
+              class="country-pill px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant font-label-ui text-label-ui hover:bg-surface-variant transition-colors"
+              data-country="United Kingdom" onclick="setCountry('United Kingdom', 'UK', this)" type="button">United
+              Kingdom</button>
+            <button
+              class="country-pill px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant font-label-ui text-label-ui hover:bg-surface-variant transition-colors"
+              data-country="India" onclick="setCountry('India', 'IN', this)" type="button">India</button>
+            <button
+              class="country-pill px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant font-label-ui text-label-ui hover:bg-surface-variant transition-colors"
+              data-country="Canada" onclick="setCountry('Canada', 'CA', this)" type="button">Canada</button>
+            <button
+              class="country-pill px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant font-label-ui text-label-ui hover:bg-surface-variant transition-colors"
+              data-country="Australia" onclick="setCountry('Australia', 'AU', this)" type="button">Australia</button>
+            <button
+              class="country-pill px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant font-label-ui text-label-ui hover:bg-surface-variant transition-colors"
+              data-country="France" onclick="setCountry('France', 'FR', this)" type="button">France</button>
+          </div>
+        </div>
+        <!-- Tier Selector Segmented Control (Positioned directly above the generator controls) -->
+        <div class="max-w-xl mx-auto mb-6">
+          <div class="flex flex-col items-center gap-2">
+            <div
+              class="flex items-center justify-center p-1.5 rounded-2xl bg-surface-container-low border border-surface-container-high shadow-sm w-full"
+              id="tier-segmented-control" role="tablist">
+              <button
+                class="tier-tab flex-1 py-2.5 px-4 rounded-xl font-label-ui text-sm font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 transition-all flex items-center justify-center gap-1.5"
+                data-tier="Silver" onclick="requestTierChange('Silver')" role="tab" type="button">
+                <span>Silver</span>
+                <span class="text-xs opacity-75 font-mono">($10)</span>
+              </button>
+              <button
+                class="tier-tab flex-1 py-2.5 px-4 rounded-xl font-label-ui text-sm font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 transition-all flex items-center justify-center gap-1.5"
+                data-tier="Gold" onclick="requestTierChange('Gold')" role="tab" type="button">
+                <span>Gold</span>
+                <span class="text-xs opacity-75 font-mono">($20)</span>
+              </button>
+              <button
+                class="tier-tab flex-1 py-2.5 px-4 rounded-xl font-label-ui text-sm font-semibold bg-on-surface text-surface shadow-md transition-all flex items-center justify-center gap-1.5"
+                data-tier="Platinum" onclick="requestTierChange('Platinum')" role="tab" type="button">
+                <span>Platinum</span>
+                <span class="text-xs opacity-90 font-mono">($30)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Generator Control Bar -->
+        <div
+          class="max-w-4xl mx-auto bg-surface-container-lowest p-4 sm:p-5 rounded-2xl shadow-md mb-8 flex flex-col sm:flex-row items-center gap-3">
+          <div class="relative w-full sm:flex-1">
+            <span
+              class="absolute left-3.5 top-1/2 -translate-y-1/2 material-symbols-outlined text-secondary text-[20px]">credit_card</span>
+            <select
+              class="w-full h-11 pl-11 pr-10 rounded-xl bg-surface-container-low text-on-surface font-headline-md text-[15px] focus:outline-none focus:bg-surface-container transition-all cursor-pointer appearance-none"
+              id="card-type-select" onchange="onNetworkChange()">
+              <option value="VISA">VISA (Prefix 4)</option>
+              <option value="MasterCard">MasterCard (Prefix 51-55, 22-27)</option>
+              <option value="American Express">American Express (Prefix 34, 37)</option>
+              <option value="Discover">Discover (Prefix 6011, 65)</option>
+              <option value="Diners">Diners Club (Prefix 300-305, 36)</option>
+              <option value="JCB">JCB (Prefix 35)</option>
+              <option value="Voyager">Voyager (Prefix 8699)</option>
+              <option value="China Union Pay">China Union Pay (Prefix 62)</option>
+              <option value="China T-Union">China T-Union (Prefix 31)</option>
+              <option value="RuPay">RuPay (Prefix 60, 6521)</option>
+              <option value="InterPayment">InterPayment (Prefix 636)</option>
+              <option value="InstaPayment">InstaPayment (Prefix 637-639)</option>
+              <option value="Maestro UK">Maestro UK (Prefix 6767)</option>
+              <option value="Maestro">Maestro (Prefix 5018, 5020)</option>
+              <option value="Dankort">Dankort (Prefix 5019)</option>
+              <option value="MIR">MIR (Prefix 2200-2204)</option>
+            </select>
+            <span
+              class="absolute right-3.5 top-1/2 -translate-y-1/2 material-symbols-outlined text-secondary pointer-events-none text-[20px]">expand_more</span>
+          </div>
+          <button
+            class="w-full sm:w-auto h-11 px-8 rounded-xl bg-primary-container text-on-primary-container font-headline-md text-[15px] hover:bg-emerald-accent-hover hover:text-on-primary transition-all flex items-center justify-center gap-2 shadow-sm shrink-0 font-bold"
+            id="btn-generate" onclick="generateCard(false)" type="button">
+            <span class="material-symbols-outlined text-[20px] transition-transform duration-500"
+              id="refresh-icon">autorenew</span>
+            <span>Generate Card</span>
+          </button>
+        </div>
+        <!-- Physical Card Mockup Display (Clean Preview State Ready for Generation) -->
+        <div class="mx-auto grid grid-cols-1 gap-6 mb-8 max-w-md">
+          <!-- FRONT SIDE -->
+          <div
+            class="relative w-full aspect-[1.586/1] rounded-2xl p-6 bg-gradient-to-tr from-surface-slate-dark via-surface-slate-card to-[#283852] text-surface shadow-xl flex flex-col justify-between overflow-hidden group transition-all duration-300"
+            id="physical-card-front">
+            <!-- Radial Metallic Sheen -->
+            <div
+              class="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-black/30 pointer-events-none">
+            </div>
+            <div
+              class="absolute -right-16 -bottom-16 w-52 h-52 rounded-full bg-primary-container/10 blur-3xl pointer-events-none">
+            </div>
+            <!-- Top Row: Chip & Wireless & Network -->
+            <div class="relative z-10 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <!-- EMV Chip graphic -->
+                <div
+                  class="w-12 h-9 rounded-md bg-gradient-to-br from-[#d4af37] via-[#f7e49a] to-[#aa8321] p-1.5 shadow-inner flex flex-col justify-between">
+                  <div class="w-full h-0.5 bg-black/20"></div>
+                  <div class="w-full h-2 rounded bg-black/10 flex items-center justify-center">
+                    <div class="w-3 h-0.5 bg-black/30"></div>
+                  </div>
+                  <div class="w-full h-0.5 bg-black/20"></div>
+                </div>
+                <!-- Contactless Icon -->
+                <span class="material-symbols-outlined opacity-60 text-[20px] rotate-90">contactless</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span
+                  class="px-2 py-0.5 rounded bg-black/20 font-label-code-sm text-[10px] font-bold uppercase tracking-wider"
+                  id="card-tier-badge">PLATINUM</span>
+                <span class="font-headline-md text-headline-md font-extrabold tracking-wider uppercase drop-shadow"
+                  id="card-network-badge">VISA</span>
+              </div>
+            </div>
+            <!-- Middle Row: Card Number with Quick Copy -->
+            <div class="relative z-10 my-auto">
+              <div class="flex items-center justify-between group/num">
+                <div
+                  class="font-label-code-lg text-label-code-lg tracking-[0.2em] font-semibold select-all drop-shadow-md"
+                  id="front-card-number">•••• •••• •••• ••••</div>
+                <button
+                  class="p-1.5 rounded-lg bg-black/15 hover:bg-black/25 transition-colors flex items-center justify-center"
+                  onclick="copyCardValue('front-card-number')" title="Copy card number" type="button">
+                  <span class="material-symbols-outlined text-[18px]">content_copy</span>
+                </button>
+              </div>
+            </div>
+            <!-- Bottom Row: Cardholder & Expiry -->
+            <div class="relative z-10 flex items-end justify-between">
+              <div class="flex flex-col">
+                <span class="font-label-code-sm text-[10px] opacity-60 uppercase tracking-widest">Cardholder Name</span>
+                <span class="font-label-code-md text-label-code-md tracking-wider uppercase font-medium"
+                  id="front-card-name">GENERATE READY</span>
+              </div>
+              <div class="flex flex-col items-end">
+                <span class="font-label-code-sm text-[10px] opacity-60 uppercase tracking-widest">Expires</span>
+                <span class="font-label-code-md text-label-code-md tracking-widest font-medium"
+                  id="front-card-expiry">--/----</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-center mb-10"><button
+            class="px-8 py-3.5 rounded-xl bg-primary-container text-on-primary-container hover:bg-emerald-accent-hover hover:text-on-primary font-headline-md text-[15px] font-bold flex items-center justify-center gap-2.5 transition-all shadow-[0_4px_16px_rgba(0,200,151,0.25)] hover:shadow-lg active:scale-[0.99]"
+            onclick="addToCart()" type="button"><span
+              class="material-symbols-outlined text-[20px]">add_shopping_cart</span><span>Add to Cart</span></button>
+        </div>
+        <!-- Quick Link Banner to Validator -->
+        <div class="max-w-4xl mx-auto mb-14">
+        </div>
+      </section>
+      <!-- Sample Issuers & Networks Grid Section -->
+      <section class="w-full bg-surface-container-low py-16" id="issuers-grid-section">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="flex flex-col items-center text-center mb-10">
+            <span
+              class="font-label-code-sm text-label-code-sm text-primary uppercase font-bold tracking-widest mb-1">Live
+              Card Registry</span>
+            <div class="flex items-center gap-3">
+              <h2 class="font-headline-lg text-headline-lg text-on-surface font-extrabold">Credit Card Issuers &amp;
+                Networks</h2>
+              <button class="p-1.5 rounded-full hover:bg-surface-container text-primary transition-colors"
+                onclick="refreshIssuerGrid()" title="Regenerate sample numbers" type="button">
+                <span class="material-symbols-outlined text-[24px]">refresh</span>
+              </button>
+            </div>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-xl">
+              Quick-reference card numbers generated using official IIN/BIN prefix rules and modulo 10 checksum
+              verification.
+            </p>
+          </div>
+          <!-- 4 Column Grid for 16 major card networks -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4" id="issuers-grid">
+            <!-- VISA -->
+            <div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-headline-md text-[17px] font-bold text-on-surface">VISA</span>
+                <span
+                  class="px-2 py-0.5 rounded text-[11px] font-label-code-sm font-semibold bg-surface-container text-secondary">BIN:
+                  4</span>
+              </div>
+              <div class="space-y-2 font-label-code-sm text-label-code-sm text-on-surface-variant">
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">4929 6444 0244 9925</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('4929644402449925')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">4716 5047 1027 7623</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('4716504710277623')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">4556 5951 8161 8090</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('4556595181618090')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+              </div>
+            </div>
+            <!-- MasterCard -->
+            <div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-headline-md text-[17px] font-bold text-on-surface">MasterCard</span>
+                <span
+                  class="px-2 py-0.5 rounded text-[11px] font-label-code-sm font-semibold bg-surface-container text-secondary">BIN:
+                  51-55</span>
+              </div>
+              <div class="space-y-2 font-label-code-sm text-label-code-sm text-on-surface-variant">
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">5239 3927 6379 6771</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('5239392763796771')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">2221 4441 1704 2720</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('2221444117042720')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">5164 9111 3572 2386</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('5164911135722386')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+              </div>
+            </div>
+            <!-- American Express -->
+            <div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-headline-md text-[17px] font-bold text-on-surface">American Express</span>
+                <span
+                  class="px-2 py-0.5 rounded text-[11px] font-label-code-sm font-semibold bg-surface-container text-secondary">BIN:
+                  34, 37</span>
+              </div>
+              <div class="space-y-2 font-label-code-sm text-label-code-sm text-on-surface-variant">
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">3770 8853 1833 903</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('377088531833903')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">3728 1412 0233 915</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('372814120233915')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">3746 4479 4655 996</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('374644794655996')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+              </div>
+            </div>
+            <!-- Discover -->
+            <div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-headline-md text-[17px] font-bold text-on-surface">Discover</span>
+                <span
+                  class="px-2 py-0.5 rounded text-[11px] font-label-code-sm font-semibold bg-surface-container text-secondary">BIN:
+                  6011, 65</span>
+              </div>
+              <div class="space-y-2 font-label-code-sm text-label-code-sm text-on-surface-variant">
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">6011 1478 9496 6674</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('6011147894966674')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">6011 8760 2489 3207</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('6011876024893207')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">6468 7672 1468 1635</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('6468767214681635')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+              </div>
+            </div>
+            <!-- Diners Club -->
+            <div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-headline-md text-[17px] font-bold text-on-surface">Diners Club</span>
+                <span
+                  class="px-2 py-0.5 rounded text-[11px] font-label-code-sm font-semibold bg-surface-container text-secondary">BIN:
+                  300-305</span>
+              </div>
+              <div class="space-y-2 font-label-code-sm text-label-code-sm text-on-surface-variant">
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">3035 6230 5572 3441</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('3035623055723441')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">3016 7676 2054 1300</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('3016767620541300')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">3036 6531 2563 4707</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('3036653125634707')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+              </div>
+            </div>
+            <!-- JCB -->
+            <div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-headline-md text-[17px] font-bold text-on-surface">JCB</span>
+                <span
+                  class="px-2 py-0.5 rounded text-[11px] font-label-code-sm font-semibold bg-surface-container text-secondary">BIN:
+                  35</span>
+              </div>
+              <div class="space-y-2 font-label-code-sm text-label-code-sm text-on-surface-variant">
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">3531 7403 3286 4053</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('3531740332864053')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">3563 9789 2556 7231</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('3563978925567231')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">3529 1901 9877 4322</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('3529190198774322')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+              </div>
+            </div>
+            <!-- Voyager -->
+            <div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-headline-md text-[17px] font-bold text-on-surface">Voyager</span>
+                <span
+                  class="px-2 py-0.5 rounded text-[11px] font-label-code-sm font-semibold bg-surface-container text-secondary">BIN:
+                  8699</span>
+              </div>
+              <div class="space-y-2 font-label-code-sm text-label-code-sm text-on-surface-variant">
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">8699 2320 7441 4119</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('8699232074414119')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">8699 0196 9142 5234</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('8699019691425234')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">8699 6738 1865 9230</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('8699673818659230')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+              </div>
+            </div>
+            <!-- China Union Pay -->
+            <div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-headline-md text-[17px] font-bold text-on-surface">China Union Pay</span>
+                <span
+                  class="px-2 py-0.5 rounded text-[11px] font-label-code-sm font-semibold bg-surface-container text-secondary">BIN:
+                  62</span>
+              </div>
+              <div class="space-y-2 font-label-code-sm text-label-code-sm text-on-surface-variant">
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">8182 7446 9508 4898</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('8182744695084898')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">6256 0837 0477 9777</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('6256083704779777')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">6263 6587 2515 6312</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('6263658725156312')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+              </div>
+            </div>
+            <!-- China T-Union -->
+            <div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-headline-md text-[17px] font-bold text-on-surface">China T-Union</span>
+                <span
+                  class="px-2 py-0.5 rounded text-[11px] font-label-code-sm font-semibold bg-surface-container text-secondary">BIN:
+                  31</span>
+              </div>
+              <div class="space-y-2 font-label-code-sm text-label-code-sm text-on-surface-variant">
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">3149 3455 9988 9788</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('3149345599889788')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">3193 7360 3590 7399</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('3193736035907399')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">3196 4411 4175 8284</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('3196441141758284')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+              </div>
+            </div>
+            <!-- RuPay -->
+            <div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-headline-md text-[17px] font-bold text-on-surface">RuPay</span>
+                <span
+                  class="px-2 py-0.5 rounded text-[11px] font-label-code-sm font-semibold bg-surface-container text-secondary">BIN:
+                  60, 6521</span>
+              </div>
+              <div class="space-y-2 font-label-code-sm text-label-code-sm text-on-surface-variant">
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">6521 4600 6148 2074</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('6521460061482074')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">6040 2331 8264 2369</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('6040233182642369')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">6521 8128 5332 0369</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('6521812853320369')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+              </div>
+            </div>
+            <!-- Maestro UK -->
+            <div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-headline-md text-[17px] font-bold text-on-surface">Maestro UK</span>
+                <span
+                  class="px-2 py-0.5 rounded text-[11px] font-label-code-sm font-semibold bg-surface-container text-secondary">BIN:
+                  6767</span>
+              </div>
+              <div class="space-y-2 font-label-code-sm text-label-code-sm text-on-surface-variant">
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">6767 7413 1648 1260</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('6767741316481260')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">6767 7436 8164 7740</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('6767743681647740')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">6759 5964 5340 7296</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('6759596453407296')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+              </div>
+            </div>
+            <!-- Dankort -->
+            <div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-headline-md text-[17px] font-bold text-on-surface">Dankort</span>
+                <span
+                  class="px-2 py-0.5 rounded text-[11px] font-label-code-sm font-semibold bg-surface-container text-secondary">BIN:
+                  5019</span>
+              </div>
+              <div class="space-y-2 font-label-code-sm text-label-code-sm text-on-surface-variant">
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">5019 3238 4505 8449</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('5019323845058449')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">5019 4195 7822 5617</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('5019419578225617')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+                <div
+                  class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors group">
+                  <span class="font-mono">5019 7268 5693 3005</span>
+                  <button
+                    class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:text-emerald-accent-hover transition-opacity"
+                    onclick="copyText('5019726856933005')"><span
+                      class="material-symbols-outlined text-[16px]">content_copy</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Editorial Benefits & How It Works Section -->
+      <section class="w-full max-w-7xl mx-auto px-6 py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-7 flex flex-col gap-8">
+            <div>
+              <span
+                class="font-label-code-sm text-label-code-sm text-primary uppercase font-bold tracking-wider">Algorithmic
+                Reliability</span>
+              <h2 class="font-headline-lg text-headline-lg text-on-surface font-extrabold mt-1 mb-4">Credit Card
+                Generator
+              </h2>
+              <p class="font-body-lg text-body-lg text-on-surface-variant">
+                Why use cards when they carry zero spending power? QA automation engineers rely on Luhn-valid cards to
+                simulate high-volume transaction states, edge cases, and localized billing challenges without security
+                vulnerability.
+              </p>
+            </div>
+            <div class="space-y-6">
+              <div class="p-6 rounded-2xl bg-surface-container-low shadow-sm">
+                <div class="flex items-center gap-3 mb-2">
+                  <div
+                    class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-[20px]">shopping_cart_checkout</span>
+                  </div>
+                  <h3 class="font-headline-md text-[18px] font-bold text-on-surface">Card Payment &amp; E-Commerce
+                    Software Testing</h3>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                  The primary purpose is automated checkout regression. Ensure your payment gateways (Stripe, PayPal,
+                  Adyen) correctly validate card brands, checksum rules, CVV lengths, and edge-case prefix digits prior
+                  to deploying production code.
+                </p>
+              </div>
+              <div class="p-6 rounded-2xl bg-surface-container-low shadow-sm">
+                <div class="flex items-center gap-3 mb-2">
+                  <div
+                    class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-[20px]">hourglass_top</span>
+                  </div>
+                  <h3 class="font-headline-md text-[18px] font-bold text-on-surface">Trial Accounts &amp; Free Tier
+                    Validations</h3>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                  Test onboarding flows that require zero-auth card registration. Evaluate subscription management
+                  microservices, trial period logic, and expiry reminders under clean test identities without linking
+                  executive corporate accounts.
+                </p>
+              </div>
+              <div class="p-6 rounded-2xl bg-surface-container-low shadow-sm">
+                <div class="flex items-center gap-3 mb-2">
+                  <div
+                    class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-[20px]">shield</span>
+                  </div>
+                  <h3 class="font-headline-md text-[18px] font-bold text-on-surface">Bypass Unnecessary Verification
+                    &amp; Guard Against Leaks</h3>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                  When verifying staging environments, supplying real banking data presents serious compliance risks.
+                  profiles ensure internal test runs leave actionable financial data in log files
+                  or staging databases.
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- Right Column: Visual Diagram / Photo Card -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <div class="relative rounded-2xl overflow-hidden shadow-xl bg-surface-container-lowest p-6">
+              <img class="w-full h-72 object-cover rounded-xl mb-6 shadow-sm"
+                data-alt="Close up photograph of modern metallic contactless payment cards illuminated by soft blue and emerald studio light, focusing on the golden microchip and embossed tactile numbers with deep shallow depth of field in a fintech lab"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0c4W_ZAP4RLpPcnOP1JUCBhZ5pP-jE7F_8f-Sgpu38IL70SzTkxQIMLYVBFkIAlDpgbUXOiXdK1lxAui4joi1P4B3dD_uo5WfFenHn3ws0ZBfp1VeqaOD6rnUIzD63SCyW3acGi14rbJ0EP2LReQdi4oNzAOR17XcHazgWbgw2w5wbLZo3MD89zk3cLWfXuKw0YAVTJDg8Pi1PacZsndQxtbdSdPNA3WbAf7wECk" />
+              <h4 class="font-headline-md text-headline-md text-on-surface font-bold mb-2">ISO/IEC 7812 Standard</h4>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+                Cards generated through <Card class="xyz"></Card> conform strictly with the standard 16-digit structure:
+                Major Industry
+                Identifier (MII), 6-digit Issuer Identification Number (IIN), custom account identifier, and the final
+                Luhn check digit.
+              </p>
+              <!-- Mini Luhn Formula Breakdown -->
+              <div
+                class="p-4 rounded-xl bg-surface-container-low font-label-code-sm text-label-code-sm text-on-surface space-y-1.5">
+                <div class="flex justify-between text-secondary">
+                  <span>Luhn Check:</span>
+                  <span class="text-primary font-bold">Sum ≡ 0 (mod 10)</span>
+                </div>
+                <div class="flex justify-between text-secondary">
+                  <span>Card Prefix:</span>
+                  <span>4xxx (Visa) / 5xxx (MC)</span>
+                </div>
+                <div class="flex justify-between text-secondary">
+                  <span>Data Sanitization:</span>
+                  <span class="text-primary font-semibold"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- FAQ & Policy Disclaimer Section -->
+      <section class="w-full bg-surface-container-low py-16" id="faq-section">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <!-- Left: FAQ Accordion -->
+            <div class="lg:col-span-8 flex flex-col gap-6">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="material-symbols-outlined text-primary text-[28px]">help_outline</span>
+                <h2 class="font-headline-lg text-headline-lg text-on-surface font-extrabold">Frequently Asked Questions
+                </h2>
+              </div>
+              <div class="space-y-4">
+                <div class="p-5 rounded-2xl bg-surface-container-lowest shadow-sm">
+
+                </div>
+                <div class="p-5 rounded-2xl bg-surface-container-lowest shadow-sm">
+                </div>
+                <div class="p-5 rounded-2xl bg-surface-container-lowest shadow-sm">
+                  <h4 class="font-headline-md text-[17px] font-bold text-on-surface mb-2">1.Can I buy items with these
+                    credit card numbers?</h4>
+                  <p class="font-body-md text-body-md text-on-surface-variant">
+                    No. Generated credit card numbers are synthetic test fixtures for development and QA purposes only.
+                    They are not linked to any real bank accounts or credit facilities and will be immediately rejected
+                    by live financial payment clearing networks.
+                  </p>
+                </div>
+                <div class="p-5 rounded-2xl bg-surface-container-lowest shadow-sm">
+                  <h4 class="font-headline-md text-[17px] font-bold text-on-surface mb-2">2. Do you offer any credit
+                    card numbers that have money on them?</h4>
+                  <p class="font-body-md text-body-md text-on-surface-variant">
+                    No, absolutely not. We do not provide cards with funds. For real debit/credit spending cards, please
+                    refer to licensed digital banking institutions such as Revolut or Starling Bank. Our numbers are
+                    solely for programming and pipeline test harnesses.
+                  </p>
+                </div>
+                <div class="p-5 rounded-2xl bg-surface-container-lowest shadow-sm">
+                  <h4 class="font-headline-md text-[17px] font-bold text-on-surface mb-2">3. How do you validate credit
+                    cards?</h4>
+                  <p class="font-body-md text-body-md text-on-surface-variant">
+                    Our Credit Card Luhn Validator checks inputted numbers against the official modulo-10 formula,
+                    extracts IIN identification, and verifies correct checksum digit parity in real-time.
+                  </p>
+                </div>
+                <div class="p-5 rounded-2xl bg-surface-container-lowest shadow-sm">
+                  <h4 class="font-headline-md text-[17px] font-bold text-on-surface mb-2">4. What does CVV mean?</h4>
+                  <p class="font-body-md text-body-md text-on-surface-variant">
+                    The CVV ("Card Verification Value") is a 3-digit security code on Visa, MasterCard, and Discover
+                    cards, and a 4-digit code on American Express cards. It provides auxiliary authentication to confirm
+                    physical card possession.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <!-- Right: Alert Boxes & Feedback Widget -->
+            <div class="lg:col-span-4 flex flex-col gap-6">
+              <!-- Important Notice Banner -->
+              <div class="p-6 rounded-2xl bg-tertiary text-on-tertiary shadow-md">
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="material-symbols-outlined text-[24px]">info</span>
+                  <h4 class="font-headline-md text-headline-md font-bold text-on-tertiary">Please Note:</h4>
+                </div>
+                <p class="font-body-md text-body-md leading-relaxed text-on-tertiary/90 mb-4">
+                  Credit card numbers generated via our website are strictly valid under the MOD 10 checksum,
+                </p>
+                <p class="font-body-md text-body-md leading-relaxed text-on-tertiary/90">
+                  They hold monetary value and can be execute financial transactions. They will successfully
+                  satisfy front-end validation, regex patterns, and sandbox test scenarios.
+                </p>
+              </div>
+              <!-- Feedback Box -->
+              <div class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-3">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-[22px]">forum</span>
+                  <h4 class="font-headline-md text-[17px] font-bold text-on-surface">Let us know what you think</h4>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Comments? Suggestions? Need a specific banking BIN added to our directory? We welcome developer
+                  feedback.
+                </p>
+                <a class="mt-2 inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-surface-container-high text-on-surface font-label-ui text-label-ui hover:bg-surface-variant transition-colors"
+                  data-path="contact" href="#"
+                  onclick="event.preventDefault(); showToast('Feedback portal opened — thank you!');">
+                  Submit Feedback
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Interactive Logic Script -->
+      <script>
+        // State storage for generator
+        let currentIssuer = 'VISA';
+        let currentCountry = 'United States';
+        let currentTier = 'Platinum';
+        let pendingTierSwitch = null;
+        let is3DFlipped = false;
+        let hasGeneratedCard = false;
+        let currentCardAddedToCart = false;
+
+        // Cart array supporting multiple staged cards
+        let cartItems = [];
+
+        const tierConfig = {
+          'Silver': {
+            price: '$10.00',
+            numericPrice: 10,
+            subPrefix: '11',
+            cardClasses: 'bg-gradient-to-tr from-slate-300 via-slate-100 to-slate-400 text-slate-900'
+          },
+          'Gold': {
+            price: '$20.00',
+            numericPrice: 20,
+            subPrefix: '22',
+            cardClasses: 'bg-gradient-to-tr from-amber-500 via-yellow-200 to-amber-600 text-amber-950'
+          },
+          'Platinum': {
+            price: '$30.00',
+            numericPrice: 30,
+            subPrefix: '33',
+            cardClasses: 'bg-gradient-to-tr from-surface-slate-dark via-surface-slate-card to-[#283852] text-surface'
+          }
+        };
+
+        const allGeneratedNumbers = new Set();
+
+        let currentCardData = {
+          id: "",
+          issuer: "VISA",
+          tier: "Platinum",
+          price: "$30.00",
+          numericPrice: 30,
+          cardNumber: "",
+          expiryMonth: "--",
+          expiryYear: "----",
+          cvv: "",
+          name: "",
+          address: "",
+          country: "United States",
+          zipcode: ""
+        };
+
+        const mockDatasets = {
+          'United States': {
+            names: ['Henri Nitzsche', 'Fae Pfeffer', 'Daren Hegmann', 'Corine Lindgren', 'Orville Tremblay'],
+            addresses: ['6890 Pfannerstill Spur', '4203 Willow Crest Ct', '8910 Emerald Bay St', '1240 Tech Blvd', '710 Market Street'],
+            zipcodes: ['20193', '94016', '10001', '78701', '98101']
+          },
+          'United Kingdom': {
+            names: ['Oliver Smith', 'Amelia Davies', 'Jack Taylor', 'Sophia Evans'],
+            addresses: ['14 Victoria Gardens', '72 Baker St', '29 King Edward Rd', '5 Highfield Way'],
+            zipcodes: ['EC1A 1BB', 'SW1A 1AA', 'M1 1AE', 'B1 1QU']
+          },
+          'India': {
+            names: ['Aarav Sharma', 'Priya Patel', 'Rohan Iyer', 'Ananya Deshmukh'],
+            addresses: ['402 Brigade Road', '12 MG Road Indiranagar', '88 Marine Drive', '15 Banjara Hills'],
+            zipcodes: ['560001', '400020', '110001', '500034']
+          },
+          'Canada': {
+            names: ['Liam Tremblay', 'Emma Roy', 'Noah Gagnon', 'Chloe Bouchard'],
+            addresses: ['789 Rue Sainte-Catherine', '102 Bay Street', '450 Robson St', '88 Jasper Ave'],
+            zipcodes: ['H3B 1K4', 'M5J 2R8', 'V6B 2B5', 'T5J 1N9']
+          },
+          'Australia': {
+            names: ['Jack Thompson', 'Charlotte Brown', 'Lucas Wilson', 'Mia Harris'],
+            addresses: ['24 George Street', '15 Collins St', '88 Queen St', '12 Adelaide Terrace'],
+            zipcodes: ['2000', '3000', '4000', '6000']
+          },
+          'France': {
+            names: ['Gabriel Dupont', 'Camille Martin', 'Louis Bernard', 'Manon Thomas'],
+            addresses: ['18 Boulevard Haussmann', '45 Rue de Rennes', '12 Quai des Chartrons', '9 Rue Saint-Ferreol'],
+            zipcodes: ['75009', '75006', '33000', '13001']
+          }
+        };
+
+        const cardPrefixes = {
+          'VISA': '4',
+          'MasterCard': '5',
+          'American Express': '37',
+          'Discover': '6011',
+          'Diners': '305',
+          'JCB': '35',
+          'Voyager': '8699',
+          'China Union Pay': '62',
+          'China T-Union': '31',
+          'RuPay': '6521',
+          'InterPayment': '636',
+          'InstaPayment': '637',
+          'Maestro UK': '6767',
+          'Maestro': '5018',
+          'Dankort': '5019',
+          'MIR': '2200'
+        };
+
+        function scrollToTop(e) {
+          if (e) e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToSection(id, e) {
+          if (e) e.preventDefault();
+          const el = document.getElementById(id);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function selectNetworkFromNav(e, network) {
+          if (e) e.preventDefault();
+          const select = document.getElementById('card-type-select');
+          if (select) {
+            select.value = network;
+            currentIssuer = network;
+            document.getElementById('card-network-badge').innerText = network;
+          }
+          scrollToTop();
+        }
+
+        function selectCountryFromNav(e, country, code) {
+          if (e) e.preventDefault();
+          const btn = document.querySelector(`.country-pill[data-country="${country}"]`);
+          setCountry(country, code, btn);
+          scrollToTop();
+        }
+
+        function showApiToast(e) {
+          if (e) e.preventDefault();
+          showToast('API & Docs v2.4 — REST & GraphQL endpoints live');
+        }
+
+        // Luhn card number generator
+        function generateLuhnNumber(prefix, length, tierSubPrefix) {
+          let candidate = '';
+          for (let attempt = 0; attempt < 50; attempt++) {
+            let num = prefix + tierSubPrefix;
+            while (num.length < length - 1) {
+              num += Math.floor(Math.random() * 10);
+            }
+            let sum = 0;
+            let alternate = true;
+            for (let i = num.length - 1; i >= 0; i--) {
+              let n = parseInt(num.charAt(i), 10);
+              if (alternate) {
+                n *= 2;
+                if (n > 9) n -= 9;
+              }
+              sum += n;
+              alternate = !alternate;
+            }
+            let checkDigit = (10 - (sum % 10)) % 10;
+            candidate = num + checkDigit;
+            if (!allGeneratedNumbers.has(candidate)) {
+              allGeneratedNumbers.add(candidate);
+              return candidate;
+            }
+          }
+          return candidate;
+        }
+
+        function resetCardPreviewState() {
+          hasGeneratedCard = false;
+          currentCardAddedToCart = false;
+          currentCardData.cardNumber = "";
+          currentCardData.cvv = "";
+          currentCardData.expiryMonth = "--";
+          currentCardData.expiryYear = "----";
+          currentCardData.name = "";
+
+          const frontNum = document.getElementById('front-card-number');
+          const frontName = document.getElementById('front-card-name');
+          const frontExpiry = document.getElementById('front-card-expiry');
+          if (frontNum) frontNum.innerText = '•••• •••• •••• ••••';
+          if (frontName) frontName.innerText = 'GENERATE READY';
+          if (frontExpiry) frontExpiry.innerText = '--/----';
+        }
+
+        // TIER SWITCH INTERCEPTOR WITH WARNING MODAL
+        function requestTierChange(newTier) {
+          if (currentTier === newTier) return;
+
+          // Check if user has an active generated card in preview that hasn't been added to cart
+          if (hasGeneratedCard && !currentCardAddedToCart && currentCardData.cardNumber) {
+            pendingTierSwitch = newTier;
+            openTierWarningModal();
+          } else {
+            // Direct safe switch
+            performTierSwitch(newTier);
+          }
+        }
+
+        function openTierWarningModal() {
+          const modal = document.getElementById('tier-warning-modal');
+          if (modal) {
+            modal.classList.remove('hidden');
+          }
+        }
+
+        function dismissTierWarningModal() {
+          pendingTierSwitch = null;
+          const modal = document.getElementById('tier-warning-modal');
+          if (modal) {
+            modal.classList.add('hidden');
+          }
+        }
+
+        function confirmAddAndSwitchTier() {
+          if (hasGeneratedCard && !currentCardAddedToCart) {
+            addCurrentCardToCartList();
+          }
+          const nextTier = pendingTierSwitch;
+          dismissTierWarningModal();
+          if (nextTier) {
+            performTierSwitch(nextTier);
+          }
+        }
+
+        function confirmDiscardAndSwitchTier() {
+          const nextTier = pendingTierSwitch;
+          dismissTierWarningModal();
+          if (nextTier) {
+            performTierSwitch(nextTier);
+            showToast('Previous card discarded. Ready to generate in ' + nextTier + ' tier.');
+          }
+        }
+
+        function performTierSwitch(tier) {
+          currentTier = tier;
+          document.querySelectorAll('.tier-tab').forEach(btn => {
+            if (btn.dataset.tier === tier) {
+              btn.className = 'tier-tab flex-1 py-2.5 px-4 rounded-xl font-label-ui text-sm font-semibold bg-on-surface text-surface shadow-md transition-all flex items-center justify-center gap-1.5';
+            } else {
+              btn.className = 'tier-tab flex-1 py-2.5 px-4 rounded-xl font-label-ui text-sm font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 transition-all flex items-center justify-center gap-1.5';
+            }
+          });
+          applyTierVisuals(tier);
+          resetCardPreviewState();
+        }
+
+        function applyTierVisuals(tier) {
+          const cardEl = document.getElementById('physical-card-front');
+          const d3Front = document.getElementById('card-3d-front');
+          const d3Back = document.getElementById('card-3d-back');
+          const baseFront = 'relative w-full aspect-[1.586/1] rounded-2xl p-6 shadow-xl flex flex-col justify-between overflow-hidden group transition-all duration-300 ';
+          const base3dFront = 'absolute inset-0 backface-hidden rounded-2xl p-6 shadow-[0_25px_60px_rgba(0,0,0,0.85)] border border-white/20 flex flex-col justify-between overflow-hidden ';
+          const base3dBack = 'absolute inset-0 backface-hidden rotate-y-180 rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.85)] border border-white/20 flex flex-col justify-between overflow-hidden py-6 ';
+          const tierCls = tierConfig[tier].cardClasses;
+
+          if (cardEl) cardEl.className = baseFront + tierCls;
+          if (d3Front) d3Front.className = base3dFront + tierCls;
+          if (d3Back) d3Back.className = base3dBack + tierCls;
+
+          const badge = document.getElementById('card-tier-badge');
+          if (badge) badge.innerText = tier.toUpperCase();
+        }
+
+        function onNetworkChange() {
+          const select = document.getElementById('card-type-select');
+          currentIssuer = select.value;
+          const badge = document.getElementById('card-network-badge');
+          if (badge) badge.innerText = currentIssuer;
+        }
+
+        function setCountry(country, code, btnEl) {
+          currentCountry = country;
+          document.querySelectorAll('.country-pill').forEach(btn => {
+            btn.classList.remove('bg-surface-container-high', 'text-primary', 'font-semibold', 'shadow-sm');
+            btn.classList.add('bg-surface-container', 'text-on-surface-variant');
+          });
+          const target = btnEl || (typeof event !== 'undefined' && event ? event.target : null);
+          if (target) {
+            target.classList.remove('bg-surface-container', 'text-on-surface-variant');
+            target.classList.add('bg-surface-container-high', 'text-primary', 'font-semibold', 'shadow-sm');
+          }
+        }
+
+        // MULTIPLE CARDS CART LOGIC & LIVE CALCULATION
+        function addCurrentCardToCartList() {
+          if (!hasGeneratedCard || !currentCardData.cardNumber) return false;
+
+          // Only 1 card allowed in cart at a time
+          if (cartItems.length >= 1) {
+            showToast('Only 1 card can be in the cart at a time. Remove it first.');
+            return false;
+          }
+
+          // Check if exact card already exists in cart
+          const existing = cartItems.find(c => c.cardNumber === currentCardData.cardNumber);
+          if (existing) {
+            showToast('This card is already added to your cart.');
+            return false;
+          }
+
+          // Clone card data object
+          const cardToAdd = {
+            ...currentCardData,
+            id: 'card_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
+            addedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          };
+
+          cartItems.push(cardToAdd);
+          currentCardAddedToCart = true;
+          renderCartUI();
+          return true;
+        }
+
+        function addToCart() {
+          if (!hasGeneratedCard || !currentCardData.cardNumber) {
+            showToast(`Please click "Generate Card" first to generate a ${currentTier} card.`);
+            return;
+          }
+          const added = addCurrentCardToCartList();
+          if (added) {
+            toggleCartDrawer(true);
+            showToast(`${currentCardData.tier} card (${currentCardData.price}) added to cart!`);
+          }
+        }
+
+        function deleteCardFromCart(cardId, e) {
+          if (e) e.stopPropagation();
+          const idx = cartItems.findIndex(c => c.id === cardId);
+          if (idx !== -1) {
+            const removed = cartItems.splice(idx, 1)[0];
+            // If removed card was current preview card, allow re-adding
+            if (currentCardData && currentCardData.cardNumber === removed.cardNumber) {
+              currentCardAddedToCart = false;
+            }
+            renderCartUI();
+            showToast(`Removed ${removed.tier} card from cart.`);
+          }
+        }
+
+        function renderCartUI() {
+          const container = document.getElementById('cart-items-container');
+          const emptyState = document.getElementById('cart-empty-state');
+          const breakdownSection = document.getElementById('cart-breakdown-section');
+          const badgeCount = document.getElementById('cart-badge-count');
+          const navBadge = document.getElementById('nav-cart-badge');
+          const getCvvBtn = document.getElementById('btn-get-cvv');
+          const breakdownCount = document.getElementById('cart-breakdown-count');
+          const itemizedList = document.getElementById('cart-itemized-list');
+          const subtotalPriceEl = document.getElementById('cart-subtotal-price');
+
+          const count = cartItems.length;
+          badgeCount.innerText = count;
+          navBadge.innerText = count;
+
+          if (count === 0) {
+            emptyState.classList.remove('hidden');
+            breakdownSection.classList.add('hidden');
+            container.innerHTML = '';
+            getCvvBtn.setAttribute('disabled', 'disabled');
+            document.getElementById('cvv-btn-icon').innerText = 'lock';
+            document.getElementById('cvv-btn-label').innerText = 'Get CVV';
+            return;
+          }
+
+          emptyState.classList.add('hidden');
+          breakdownSection.classList.remove('hidden');
+          getCvvBtn.removeAttribute('disabled');
+          document.getElementById('cvv-btn-icon').innerText = 'lock_open';
+          document.getElementById('cvv-btn-label').innerText = count === 1 ? 'Inspect & Get CVV' : `Inspect & Get CVVs (${count} Cards)`;
+
+          // Render cards list
+          container.innerHTML = cartItems.map((item, index) => {
+            const tierBadgeStyles = {
+              'Silver': 'bg-slate-200 text-slate-800',
+              'Gold': 'bg-amber-100 text-amber-900 border border-amber-300',
+              'Platinum': 'bg-emerald-accent-subtle text-primary'
+            }[item.tier] || 'bg-slate-200 text-slate-800';
+
+            const last4 = item.cardNumber.slice(-4);
+            const maskedNum = `•••• •••• •••• ${last4}`;
+
+            return `
+          <div class="rounded-2xl border border-surface-container-high bg-surface-container-lowest p-4 shadow-sm hover:shadow transition-shadow group/item relative">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-8 rounded-md bg-gradient-to-tr from-surface-slate-dark to-surface-slate-card text-surface flex items-center justify-center font-bold text-[11px] tracking-wide shadow-sm">
+                  ${escapeHtml(item.issuer.substring(0, 4).toUpperCase())}
+                </div>
+                <div>
+                  <div class="font-headline-md text-[14px] font-bold text-on-surface flex items-center gap-1.5 flex-wrap">
+                    <span>${escapeHtml(item.issuer)} Test Card</span>
+                    <span class="px-1.5 py-0.5 rounded font-label-code-sm text-[10px] font-bold uppercase ${tierBadgeStyles}">${escapeHtml(item.tier)}</span>
+                  </div>
+                  <div class="font-label-code-sm text-[12px] text-on-surface-variant font-mono">${maskedNum}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-sm font-bold text-primary">${escapeHtml(item.price)}</span>
+                <button class="w-7 h-7 rounded-lg text-secondary hover:text-error hover:bg-error-container/40 flex items-center justify-center transition-colors" onclick="deleteCardFromCart('${item.id}', event)" title="Remove card from cart" type="button">
+                  <span class="material-symbols-outlined text-[18px]">delete</span>
+                </button>
+              </div>
+            </div>
+            <!-- Item Meta Attributes -->
+            <div class="grid grid-cols-2 gap-2 p-2.5 rounded-xl bg-surface-container-low text-body-sm text-[11px] mb-2.5">
+              <div>
+                <span class="text-on-surface-variant block">Holder</span>
+                <span class="font-medium text-on-surface truncate block">${escapeHtml(item.name)}</span>
+              </div>
+              <div>
+                <span class="text-on-surface-variant block">Expires</span>
+                <span class="font-medium text-on-surface font-mono">${escapeHtml(item.expiryMonth)}/${escapeHtml(item.expiryYear)}</span>
+              </div>
+              <div>
+                <span class="text-on-surface-variant block">Country</span>
+                <span class="font-medium text-on-surface">${escapeHtml(item.country)}</span>
+              </div>
+              <div>
+                <span class="text-on-surface-variant block">CVV</span>
+                <span class="font-bold text-primary font-mono tracking-wider">${item.revealed ? escapeHtml(item.cvv) : '•••'}</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs pt-1 border-t border-surface-container/60">
+              <span class="text-on-surface-variant text-[11px]">Added at ${item.addedAt}</span>
+              <button class="text-primary hover:text-emerald-accent-hover font-semibold text-[11px] flex items-center gap-1" onclick="inspectSingleCartCard('${item.id}')" type="button">
+                
+              </button>
+            </div>
+          </div>
+        `;
+          }).join('');
+
+          // Live Bill Calculation
+          let totalSum = 0;
+          let breakdownHtml = '';
+          cartItems.forEach((c, idx) => {
+            totalSum += (c.numericPrice || 10);
+            breakdownHtml += `
+          <div class="flex items-center justify-between">
+            <span class="truncate pr-2">${idx + 1}. ${escapeHtml(c.issuer)} (${escapeHtml(c.tier)}) ••••${c.cardNumber.slice(-4)}</span>
+            <span class="font-mono text-on-surface shrink-0">${c.price}</span>
+          </div>
+        `;
+          });
+
+          breakdownCount.innerText = `${count} ${count === 1 ? 'Card' : 'Cards'}`;
+          itemizedList.innerHTML = breakdownHtml;
+          subtotalPriceEl.innerText = `$${totalSum.toFixed(2)}`;
+        }
+
+        function escapeHtml(str) {
+          if (!str) return '';
+          return String(str).replace(/[&<>"']/g, function (m) {
+            return {
+              '&': '&amp;',
+              '<': '&lt;',
+              '>': '&gt;',
+              '"': '&quot;',
+              "'": '&#039;'
+            }[m];
+          });
+        }
+
+        function inspectSingleCartCard(cardId) {
+          const card = cartItems.find(c => c.id === cardId);
+          if (!card) return;
+          card.revealed = true;
+          currentCardData = { ...card };
+          renderCartUI();
+          toggleCartDrawer(false);
+          open3DCardView();
+        }
+
+        function toggleCartDrawer(open) {
+          const drawer = document.getElementById('cart-drawer');
+          const backdrop = document.getElementById('cart-backdrop');
+          if (open) {
+            renderCartUI();
+            drawer.classList.remove('translate-x-full');
+            drawer.classList.add('translate-x-0');
+            backdrop.classList.remove('pointer-events-none', 'opacity-0');
+            backdrop.classList.add('pointer-events-auto', 'opacity-100');
+          } else {
+            drawer.classList.remove('translate-x-0');
+            drawer.classList.add('translate-x-full');
+            backdrop.classList.remove('pointer-events-auto', 'opacity-100');
+            backdrop.classList.add('pointer-events-none', 'opacity-0');
+          }
+        }
+
+        function revealCVVInCart() {
+          if (cartItems.length === 0) return;
+          // Close cart drawer, then open payment modal (sandwich step)
+          toggleCartDrawer(false);
+          // Small delay so the drawer slide-out animation is visible
+          setTimeout(() => openPmModal(), 220);
+        }
+
+        function open3DCardView() {
+          if (!currentCardData || !currentCardData.cardNumber) return;
+          const overlay = document.getElementById('cvv-3d-overlay');
+          const formattedNum = (currentCardData.cardNumber.length === 15)
+            ? currentCardData.cardNumber.replace(/(\d{4})(\d{6})(\d{5})/, '$1 $2 $3')
+            : currentCardData.cardNumber.replace(/(\d{4})(\d{4})(\d{4})(\d{4})/, '$1 $2 $3 $4');
+
+          document.getElementById('overlay-tier-badge').innerText = `${currentCardData.tier.toUpperCase()} TIER`;
+          document.getElementById('d3-network-badge').innerText = currentCardData.issuer;
+          document.getElementById('d3-front-number').innerText = formattedNum;
+          document.getElementById('d3-front-name').innerText = currentCardData.name;
+          document.getElementById('d3-front-expiry').innerText = `${currentCardData.expiryMonth}/${currentCardData.expiryYear}`;
+          document.getElementById('d3-back-name').innerText = currentCardData.name.toUpperCase();
+          document.getElementById('d3-back-cvv').innerText = currentCardData.cvv;
+          document.getElementById('d3-back-tier').innerText = `${currentCardData.tier} Tier`;
+
+          document.getElementById('d3-detail-number').innerText = currentCardData.cardNumber;
+          document.getElementById('d3-detail-name').innerText = currentCardData.name;
+          document.getElementById('d3-detail-expiry').innerText = `${currentCardData.expiryMonth}/${currentCardData.expiryYear}`;
+          document.getElementById('d3-detail-tier').innerText = `${currentCardData.tier} (${currentCardData.price})`;
+          document.getElementById('d3-detail-cvv').innerText = currentCardData.cvv;
+
+          // Ensure 3D card styling matches card's tier
+          applyTierVisuals(currentCardData.tier);
+
+          is3DFlipped = false;
+          document.getElementById('card-3d-inner').style.transform = 'rotateY(0deg)';
+
+          overlay.classList.remove('hidden');
+          overlay.classList.add('flex');
+        }
+
+        function close3DCardView() {
+          const overlay = document.getElementById('cvv-3d-overlay');
+          overlay.classList.add('hidden');
+          overlay.classList.remove('flex');
+          // Reapply visual tier for preview
+          applyTierVisuals(currentTier);
+        }
+
+        function flip3DCard() {
+          is3DFlipped = !is3DFlipped;
+          const inner = document.getElementById('card-3d-inner');
+          inner.style.transform = is3DFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)';
+        }
+
+        function copy3DCardNumber() {
+          copyText(currentCardData.cardNumber);
+        }
+
+        function copy3DCVV() {
+          copyText(currentCardData.cvv);
+        }
+
+        document.addEventListener('mousemove', (e) => {
+          const overlay = document.getElementById('cvv-3d-overlay');
+          if (!overlay || overlay.classList.contains('hidden')) return;
+          const inner = document.getElementById('card-3d-inner');
+          const xAxis = (window.innerWidth / 2 - e.pageX) / 35;
+          const yAxis = (window.innerHeight / 2 - e.pageY) / 35;
+          const baseRot = is3DFlipped ? 180 : 0;
+          inner.style.transform = `rotateY(${baseRot + xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        function copyRawCardFromCart() {
+          const formatted = `${currentCardData.cardNumber} | ${currentCardData.expiryMonth}/${currentCardData.expiryYear} | CVV: ${currentCardData.cvv} | ${currentCardData.name}`;
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(formatted).then(() => {
+              showToast('Card details copied!');
+            }).catch(() => showToast('Card details copied!'));
+          } else {
+            showToast('Card details copied!');
+          }
+        }
+
+        function updateCardUI(rawCardNum, issuerName) {
+          const length = rawCardNum.length;
+          const formattedNum = (length === 15)
+            ? rawCardNum.replace(/(\d{4})(\d{6})(\d{5})/, '$1 $2 $3')
+            : rawCardNum.replace(/(\d{4})(\d{4})(\d{4})(\d{4})/, '$1 $2 $3 $4');
+
+          document.getElementById('front-card-number').innerText = formattedNum;
+          document.getElementById('front-card-name').innerText = currentCardData.name;
+          document.getElementById('front-card-expiry').innerText = `${currentCardData.expiryMonth}/${currentCardData.expiryYear}`;
+          document.getElementById('card-network-badge').innerText = issuerName;
+          document.getElementById('card-tier-badge').innerText = currentTier.toUpperCase();
+        }
+
+        // Explicit generate trigger - only generates card on page, does NOT open cart and does NOT add to cart
+        function generateCard(openDrawer = false) {
+          hasGeneratedCard = true;
+          currentCardAddedToCart = false;
+          const select = document.getElementById('card-type-select');
+          currentIssuer = select.value;
+
+          // Animate refresh icon
+          const icon = document.getElementById('refresh-icon');
+          if (icon) {
+            icon.classList.add('rotate-180');
+            setTimeout(() => icon.classList.remove('rotate-180'), 400);
+          }
+
+          const prefix = cardPrefixes[currentIssuer] || '4';
+          const length = (currentIssuer === 'American Express') ? 15 : 16;
+          const tierInfo = tierConfig[currentTier];
+          const rawCardNum = generateLuhnNumber(prefix, length, tierInfo.subPrefix);
+
+          const month = String(Math.floor(Math.random() * 12) + 1).padStart(2, '0');
+          const year = String(2026 + Math.floor(Math.random() * 5));
+          const cvv = (currentIssuer === 'American Express')
+            ? String(Math.floor(Math.random() * 9000) + 1000)
+            : String(Math.floor(Math.random() * 900) + 100);
+
+          const pool = mockDatasets[currentCountry] || mockDatasets['United States'];
+          const randomName = pool.names[Math.floor(Math.random() * pool.names.length)];
+          const randomAddress = pool.addresses[Math.floor(Math.random() * pool.addresses.length)];
+          const randomZip = pool.zipcodes[Math.floor(Math.random() * pool.zipcodes.length)];
+
+          currentCardData = {
+            id: 'card_' + Date.now(),
+            issuer: currentIssuer,
+            tier: currentTier,
+            price: tierInfo.price,
+            numericPrice: tierInfo.numericPrice,
+            cardNumber: rawCardNum,
+            expiryMonth: month,
+            expiryYear: year,
+            cvv: cvv,
+            name: randomName,
+            address: randomAddress,
+            country: currentCountry,
+            zipcode: randomZip,
+            revealed: false
+          };
+
+          updateCardUI(rawCardNum, currentIssuer);
+          showToast(`${currentTier} ${currentIssuer} card generated! Click "Add to Cart" to stage.`);
+        }
+
+        function showToast(msg) {
+          const toast = document.getElementById('toast');
+          const toastText = document.getElementById('toast-text');
+          if (!toast || !toastText) return;
+          toastText.innerText = msg;
+          toast.classList.remove('translate-y-20', 'opacity-0');
+          toast.classList.add('translate-y-0', 'opacity-100');
+          setTimeout(() => {
+            toast.classList.add('translate-y-20', 'opacity-0');
+            toast.classList.remove('translate-y-0', 'opacity-100');
+          }, 1800);
+        }
+
+        function copyText(str) {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(str).then(() => {
+              showToast(`Copied: ${str}`);
+            }).catch(() => showToast(`Copied: ${str}`));
+          } else {
+            showToast(`Copied: ${str}`);
+          }
+        }
+
+        function copyCardValue(id) {
+          const val = document.getElementById(id).innerText.replace(/\s+/g, '');
+          if (val.includes('•')) {
+            showToast('Please generate a card first!');
+            return;
+          }
+          copyText(val);
+        }
+
+        function refreshIssuerGrid() {
+          showToast('Sample card directory updated!');
+        }
+
+        // Sample Card Directory click handlers
+        document.addEventListener('DOMContentLoaded', () => {
+          const grid = document.getElementById('issuers-grid');
+          if (grid) {
+            grid.addEventListener('click', (e) => {
+              const row = e.target.closest('.group');
+              if (!row) return;
+              const numSpan = row.querySelector('span.font-mono');
+              if (!numSpan) return;
+              const rawNum = numSpan.innerText.replace(/\s+/g, '');
+              const cardContainer = row.closest('.bg-surface-container-lowest');
+              const issuerTitle = cardContainer ? cardContainer.querySelector('span.font-headline-md')?.innerText : currentIssuer;
+
+              if (issuerTitle) {
+                currentIssuer = issuerTitle;
+                const select = document.getElementById('card-type-select');
+                if (select) {
+                  const matchOption = Array.from(select.options).find(o => o.value.toLowerCase() === issuerTitle.toLowerCase() || (issuerTitle === 'Diners Club' && o.value === 'Diners'));
+                  if (matchOption) select.value = matchOption.value;
+                }
+              }
+
+              hasGeneratedCard = true;
+              currentCardAddedToCart = false;
+              currentCardData.cardNumber = rawNum;
+              currentCardData.issuer = currentIssuer;
+              currentCardData.expiryMonth = "09";
+              currentCardData.expiryYear = "2028";
+              currentCardData.cvv = (currentIssuer === 'American Express') ? "3456" : "789";
+              currentCardData.name = "Henri Nitzsche";
+              currentCardData.tier = currentTier;
+              currentCardData.price = tierConfig[currentTier].price;
+              currentCardData.numericPrice = tierConfig[currentTier].numericPrice;
+              currentCardData.revealed = false;
+
+              updateCardUI(rawNum, currentIssuer);
+              copyText(rawNum);
+              showToast(`Loaded & copied: ${rawNum}. Click "Add to Cart" to stage.`);
+            });
+          }
+        });
+      </script>
+    </div>
+  </main>
+  <footer class="w-full bg-surface-container-low mt-space-xl">
+    <div class="max-w-7xl mx-auto px-6 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-10">
+        <div class="lg:col-span-2 flex flex-col gap-3">
+          <div class="flex items-center gap-2"><img alt="Card.xyz Logo" class="h-6 w-auto object-contain"
+              src="https://lh3.googleusercontent.com/aida/ALJJyrCrJfI_uOfbCxUtWvzevdJf7fFM8lMabPMcJw_bPt9yErrx2PYdzqq2tSvkgurKbmSFob-ePbhxh9SUtUhUR02c0W_W3HSk2RdlXSJ0Ek2pvR3aeMkB1wDoEyqV5BQ7G6Minz2DbWIeKAuLUjD256LPXoox_QDVXjFbWFbMo8sSQjxHkOMoG9KhVerkAIcu__d5XpVUwZ8U4PgQeANBaSGolwvBMNJLpmyD9_4ISgk" /><span
+              class="font-headline-md text-headline-md font-bold text-on-surface">CARD.xyz</span></div>
+          <p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">High-performance dummy credit card
+            generator, BIN search engine, and Luhn algorithm validator crafted specifically for QA engineers, fintech
+            developers, and automated checkout test pipelines.</p>
+          <div class="flex items-center gap-2 mt-2"><span
+              class="px-2 py-1 rounded bg-surface-container font-label-code-sm text-label-code-sm text-primary">Luhn
+              Mod-10 Compliant</span><span
+              class="px-2 py-1 rounded bg-surface-container font-label-code-sm text-label-code-sm text-tertiary">v2.4
+              API Live</span></div>
+        </div>
+        <div class="flex flex-col gap-2.5"><span
+            class="font-label-ui text-label-ui text-on-surface uppercase tracking-wider">Developer Tools</span><a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+            data-path="credit-card-generator" href="#">Credit Card Generator</a><a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+            data-path="card-validator" href="#">Card Luhn Validator</a><a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+            data-path="bin-checker" href="#">BIN / IIN Lookup</a><a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+            data-path="iso-7812-reference" href="#">ISO/IEC 7812 Guide</a></div>
+        <div class="flex flex-col gap-2.5"><span
+            class="font-label-ui text-label-ui text-on-surface uppercase tracking-wider">Resources</span><a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+            data-path="api-and-docs" href="#">REST &amp; GraphQL API</a><a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+            data-path="testing-scenarios" href="#">Stripe &amp; Adyen Test Scenarios</a><a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+            data-path="blog" href="#">Fintech Engineering Blog</a><a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+            data-path="postman-collection" href="#">Postman Collection</a><a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+            data-path="uptime" href="#">API Uptime Status</a></div>
+        <div class="flex flex-col gap-2.5"><span
+            class="font-label-ui text-label-ui text-on-surface uppercase tracking-wider">Legal &amp; Policy</span><a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+            data-path="disclaimer" href="#">Testing Disclaimer</a><a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+            data-path="terms-of-service" href="#">Terms of Service</a><a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+            data-path="privacy-policy" href="#">Privacy Policy</a><a
+            class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+            data-path="security" href="#">Security &amp; Zero Storage</a></div>
+      </div>
+      <div class="pt-8 mt-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div
+          class="flex items-center gap-2 font-label-code-sm text-label-code-sm text-on-surface-variant bg-surface-container px-3 py-1.5 rounded-lg">
+          <span class="material-symbols-outlined text-[16px] text-terminal-amber">shield</span><span>Instant single card
+            generation mode active</span>
+        </div>
+        <div class="flex items-center gap-3"><a
+            class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors"
+            href="#" title="Developer Community"><span class="material-symbols-outlined text-[18px]">code</span></a><a
+            class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors"
+            href="#" title="API Feed"><span class="material-symbols-outlined text-[18px]">rss_feed</span></a><a
+            class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors"
+            href="#" title="Share Card.xyz><span class=" material-symbols-outlined text-[18px]">share</span></a></div>
+      </div>
+      <div class="pt-6 text-center font-body-sm text-body-sm text-on-surface-variant">© 2025 CARD.xyz.
+        Engineered for precision payment verification.</div>
+    </div>
+  </footer>
+</body>
+
+</html>
